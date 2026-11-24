@@ -29,8 +29,8 @@ skripsi-vault/
 - `data/` is the shared source location. Both work areas access it through
   `../data/` from their respective directories.
 - Keep SOP text originals in `data/raw/` and flowchart originals in
-  `data/flowchart/` unchanged. Create or revise BPMN in `data/bpmn/` using both
-  related sources. Record disagreements for PI review; do not resolve them
+  `data/flowchart/` unchanged. Create or revise BPMN in `data/bpmn/` using the narrative PDF for sequence and conditions and
+  the DOCX for actors and metadata. Record disagreements for PI review; do not resolve them
   automatically. Store other derived artifacts in their corresponding data
   folders and follow the root `.gitignore` rules for research datasets.
 - Application code and setup stay in `GraphRAG_Implementation/`; writing drafts
@@ -38,6 +38,4 @@ skripsi-vault/
 - The root `AGENTS.md` coordinates the two workflows. Each work area documents
   its own internal directory structure in its local `ARCHITECTURE.md`.
 
-The raw data directory currently contains seven SOP PDF files; other data
-subdirectories contain placeholders until their corresponding materials are
-provided or produced.
+The shared data includes seven PDF/DOCX SOP pairs, two frozen BPMN v2 pilots, and the approved 12-case exploratory catalog. See the [engineering tracker](GraphRAG_Implementation/docs/implementation_task_tracker.md) for current evidence.

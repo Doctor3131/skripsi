@@ -1,6 +1,6 @@
 # BPMN Schema v0.1 Validation Report
 
-**STATUS: REVIEW-PENDING**
+**Catatan historis validasi fixture skema v0.1.** Lihat [tracker](implementation_task_tracker.md) untuk persetujuan skema dan bukti ingest pilot terbaru.
 
 ## Synthetic fixture
 

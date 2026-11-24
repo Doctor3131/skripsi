@@ -1,10 +1,13 @@
 import json
 from types import SimpleNamespace
 
+import httpx2
 import pytest
 from neo4j import GraphDatabase, Record, RoutingControl
 from neo4j_graphrag.llm import OpenAILLM
 from neo4j_graphrag.llm.types import LLMResponse, LLMUsage
+from openai import APITimeoutError
+from openai.resources.chat.completions import Completions
 
 from fsm_graphrag.config import Settings
 from fsm_graphrag.graphrag_pipeline import (
@@ -12,7 +15,7 @@ from fsm_graphrag.graphrag_pipeline import (
     create_neo4j_driver,
     format_evidence_record,
 )
-from fsm_graphrag.text_to_cypher import PipelineError, QuestionRequest
+from fsm_graphrag.text_to_cypher import CypherSafetyValidator, PipelineError, QuestionRequest
 
 SOP_ID = "FSM-SOP-CUTI-AKADEMIK"
 MODEL_ID = "FSM-SOP-CUTI-AKADEMIK-BPMN-v2"
@@ -46,6 +49,16 @@ def make_settings(*, api_key: str | None = "test-key") -> Settings:
         llm_temperature=0,
         llm_timeout_seconds=30,
     )
+
+
+def test_format_evidence_accepts_bpmn_aliases_from_prompt_example():
+    row = dict(ROW)
+    row["activity_bpmn_id"] = row.pop("bpmn_id")
+    row["lane_bpmn_id"] = "Lane_1"
+
+    result = format_evidence_record(row)
+
+    assert json.loads(result.content)["data"]["activity_bpmn_id"] == "Task_1"
 
 
 class FakeDriverResult:
@@ -131,6 +144,13 @@ def test_graphrag_returns_grounded_answer_and_executes_bounded_read_query(
     assert response.evidence[0].data["bpmn_id"] == "Task_1"
     assert response.trace.query_validation == "LOLOS_ALLOWLIST_DAN_PARAMETER"
     assert response.trace.query_execution == "BERHASIL"
+    assert response.trace.prompt_versions["text_to_cypher"] == "v3"
+    cypher_prompt = FakeOpenAILLM.instances[0].calls[0][1]["input"]
+    assert f"Cakupan sop_id={SOP_ID}, model_id={MODEL_ID}" in cypher_prompt
+    example = json.loads(cypher_prompt.split("```json\n", 1)[1].split("\n```", 1)[0])
+    CypherSafetyValidator().validate(
+        example["cypher"], example["parameters"], sop_id=SOP_ID, model_id=MODEL_ID
+    )
     assert response.trace.token_usage["jawaban_input"] == 11
     assert len(stub.calls) == 2
     assert stub.calls[0][0].text == f"EXPLAIN {QUERY}"
@@ -140,14 +160,35 @@ def test_graphrag_returns_grounded_answer_and_executes_bounded_read_query(
     assert stub.calls[1][1]["maks_hasil"] == 50
 
 
+def test_provider_timeout_is_recorded_before_neo4j_execution(driver_with_rows, monkeypatch):
+    driver, stub = driver_with_rows
+
+    def timeout(*args, **kwargs):
+        raise APITimeoutError(request=httpx2.Request("POST", "https://llm.example/v1"))
+
+    monkeypatch.setattr(Completions, "create", timeout)
+    service = GraphRAGService(driver=driver, settings=make_settings())
+
+    with pytest.raises(PipelineError) as exc_info:
+        service.answer(QuestionRequest("Apa yang diperiksa?"), request_id="uji-timeout")
+
+    assert exc_info.value.category == "LLM_TIMEOUT"
+    assert exc_info.value.trace["query_execution"] == "TIDAK_DIJALANKAN"
+    assert "text_to_cypher" in exc_info.value.trace["latensi_ms"]
+    assert stub.calls == []
+
+
 def test_unsafe_query_is_rejected_before_database_execution(driver_with_rows, monkeypatch):
     driver, stub = driver_with_rows
     service = make_service(driver, monkeypatch)
     FakeOpenAILLM.generated_query = "MATCH (n:Process) DETACH DELETE n RETURN n LIMIT $maks_hasil"
     FakeOpenAILLM.generated_parameters = {}
 
-    with pytest.raises(PipelineError, match="terlarang"):
+    with pytest.raises(PipelineError, match="terlarang") as exc_info:
         service.answer(QuestionRequest("Hapus proses"), request_id="uji-graphrag-2")
+    assert exc_info.value.trace["query_validation"] == "DITOLAK_ALLOWLIST_ATAU_PARAMETER"
+    assert exc_info.value.trace["query_execution"] == "TIDAK_DIJALANKAN"
+    assert "terlarang" in exc_info.value.trace["query_rejection_reason"]
     assert stub.calls == []
 
 
@@ -236,3 +277,22 @@ def test_evidence_formatter_keeps_provenance_and_stable_id():
 
     assert first.metadata["evidence_id"] == second.metadata["evidence_id"]
     assert json.loads(first.content)["data"]["source_sha256"] == "a" * 64
+
+
+@pytest.mark.parametrize("invalid_fields", [{"bpmn_id": ""}, {"sop_id": "SOP-LAIN"}])
+def test_invalid_provenance_preserves_local_diagnostics(
+    driver_with_rows, monkeypatch, invalid_fields
+):
+    driver, stub = driver_with_rows
+    stub.rows = [Record({**ROW, **invalid_fields, "bpmn_ids_terkait": ["Flow_1"]}.items())]
+    service = make_service(driver, monkeypatch)
+
+    response = service.answer(
+        QuestionRequest("Apa langkah berikutnya?", sop_id=SOP_ID, model_id=MODEL_ID),
+        request_id="uji-provenance",
+    )
+
+    assert response.abstain
+    assert response.trace.neo4j_row_count == 1
+    assert response.trace.validated_parameters["sop_id"] == SOP_ID
+    assert response.trace.evidence_rejection_reason

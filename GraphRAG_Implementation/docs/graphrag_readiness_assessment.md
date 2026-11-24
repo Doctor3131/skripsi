@@ -1,6 +1,6 @@
 # Structural GraphRAG Readiness Assessment — v0.1
 
-**STATUS: REVIEW-PENDING; capability analysis only, not a performance claim.**
+**Asesmen kemampuan struktural skema v0.1.** Untuk hasil eksplorasi pipeline pada dua SOP v2 beku, lihat [laporan pilot](pilot_evaluation_report.md).
 
 | Question | Capability from structural BPMN | Additional need / limitation |
 |---|---|---|
@@ -14,4 +14,4 @@
 | What document is required, who approves, or what deadline applies? | Not reliably answerable from this structural layer alone | Requires reviewed semantic layer grounded in SOP text/flowchart |
 | What happens in an undocumented exception? | Cannot be answered | Must abstain or report source gap |
 
-The current mapper is not a Text-to-Cypher or answer-generation system. Trustworthy procedural QA additionally needs approved BPMN fidelity mapping, authoritative SOP section provenance, reviewed semantic assertions, question/ground-truth approval, read-only execution controls, and evidence-grounded abstention. No empirical readiness or performance is claimed.
+The mapper supplies the structural graph used by the separate Text-to-Cypher and answer-generation pipeline. Trustworthy procedural QA additionally needs approved BPMN fidelity mapping, authoritative SOP section provenance, reviewed semantic assertions, question/ground-truth approval, read-only execution controls, and evidence-grounded abstention. No empirical readiness or performance is claimed.

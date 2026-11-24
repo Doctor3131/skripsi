@@ -93,6 +93,8 @@ Task IDs selesai: `M0-01` audit awal; `M0-02` struktur repo/data; `M0-03` Python
 
 **Alur:** daftar kandidat → verifikasi metadata dan indeks → baca full text → ekstrak pertanyaan/metode/hasil/batasan → bandingkan → review PI.
 
+**Status 2026-11-24:** `M1-01–M1-10` berstatus `PENDING_REVIEW`. Lima studi dibaca dan tiga buku diinventarisasi. Pemeriksaan publik menemukan tiga bukti level jurnal. Verifikasi level artikel melalui akses Scopus institusi masih terbuka. Gunakan [peta literatur](GraphRAG_skripsi/docs/literature_landscape.md) untuk meninjau bukti, metode dan rubrik, lalu jawab [pertanyaan PI](GraphRAG_skripsi/docs/reading_questions.md).
+
 ## Checklist tindakan
 
 - [ ] `M1-01` **Inventaris paper dan buku.** **Lakukan:** buat satu record per versi publikasi; catat judul, penulis, tahun, DOI/ISBN, URL, venue/penerbit, tipe, dan versi. Masukkan paper serta buku pada `data/references/`. **Bukti:** [`GraphRAG_skripsi/references/literature_matrix.csv`](GraphRAG_skripsi/references/literature_matrix.csv). **Done:** sumber dapat diidentifikasi dan tidak hanya dikenal dari judul.
@@ -103,8 +105,8 @@ Task IDs selesai: `M0-01` audit awal; `M0-02` struktur repo/data; `M0-03` Python
 - [ ] `M1-06` **Baca paper RAG vs GraphRAG.** **Fokus:** kondisi GraphRAG unggul/kalah, query types, biaya, latency, fairness baseline. **Bukti:** comparative card.
 - [ ] `M1-07` **Baca paper evaluasi BPMN.** **Fokus:** syntactic validity, completeness, semantic fidelity, gateways dan jalur alternatif; identifikasi metrik yang cocok. **Bukti:** quality rubric draft.
 - [ ] `M1-08` **Ekstrak desain eksperimen (bukan hanya temuan).** **Lakukan:** catat korpus, unit analisis, dataset split, jumlah pertanyaan, metrik, baseline, prosedur anotasi dan ancaman validitas. **Bukti:** kolom metode/evaluasi pada matriks.
-- [ ] `M1-09` **Buat peta kesamaan/perbedaan.** **Lakukan:** kelompokkan studi menjadi BPMN ingestion, process QA, Text-to-Cypher, GraphRAG evaluation. **Bukti:** `docs/literature_landscape.md`. **Done:** ada *claim–evidence mapping*, bukan klaim “belum ada yang pernah”.
-- [ ] `M1-10` **Catat pertanyaan untuk PI.** **Lakukan:** tiap paper menghasilkan 2–3 pertanyaan kritis yang relevan dengan SOP FSM. **Bukti:** `docs/reading_questions.md`. **Done:** PI memahami pilihan teknis dan batas penelitian.
+- [ ] `M1-09` **Buat peta kesamaan/perbedaan.** **Lakukan:** kelompokkan studi menjadi BPMN ingestion, process QA, Text-to-Cypher, GraphRAG evaluation. **Bukti:** `GraphRAG_skripsi/docs/literature_landscape.md`. **Done:** ada *claim–evidence mapping*, bukan klaim “belum ada yang pernah”.
+- [ ] `M1-10` **Catat pertanyaan untuk PI.** **Lakukan:** tiap paper menghasilkan 2–3 pertanyaan kritis yang relevan dengan SOP FSM. **Bukti:** `GraphRAG_skripsi/docs/reading_questions.md`. **Done:** PI memahami pilihan teknis dan batas penelitian.
 
 ### Template reading card (duplikasi per paper)
 
@@ -151,7 +153,7 @@ Task IDs selesai: `M0-01` audit awal; `M0-02` struktur repo/data; `M0-03` Python
 - [x] `M2-08` PI menyetujui fidelitas semantik, tafsir pilihan pengambilan, konflik penandatangan, dan outcome status aktif pada 2026-11-17; lihat manifest dan decision log.
 - [x] `M2-09` Jalur BPMN serta traversal graph untuk seluruh akhir proses tervalidasi; lihat `results/m2/path_check.md` dan `results/m2/ingestion_report.json`.
 - [x] `M2-10` BPMN v1 dibekukan dengan checksum dan approval PI di `results/m2/pilot_manifest.json` (2026-11-17); v1 kemudian digantikan oleh revisi template v2.
-- [x] `M2-11` BPMN v2 berbasis `data/bpmn/template_contoh.bpmn` dibangun dan divalidasi; seluruh graph data Neo4j direset atas arahan PI dan v2 di-ingest (43 node/70 relasi). Bukti reset/ingest ada di `GraphRAG_Implementation/results/m2/`; manifest v2 menunggu review PI sebelum freeze.
+- [x] `M2-11` BPMN v2 berbasis `data/bpmn/template_contoh.bpmn` dibangun dan divalidasi; seluruh graph data Neo4j direset atas arahan PI dan v2 di-ingest (43 node/70 relasi). Bukti reset/ingest ada di `GraphRAG_Implementation/results/m2/`; PI menyetujui dan membekukan v2 pada 2026-11-23.
 
 > [!warning] Perlakuan alur alternatif
 > Jika SOP asli tidak mendefinisikan cabang "gagal/tidak lengkap", **jangan menambahkan jalur baru sebagai fakta SOP**. Tandai kekosongan sebagai keterbatasan data. Bila ingin membuat cabang simulasi, simpan terpisah dan jangan dicampur dengan pengujian SOP resmi.
@@ -159,7 +161,7 @@ Task IDs selesai: `M0-01` audit awal; `M0-02` struktur repo/data; `M0-03` Python
 > [!question] Pertanyaan review PI — M2
 > Apakah aktivitas dan aktor berubah ketika dibuat BPMN? Apakah kondisi percabangan tersurat? Apa yang diketahui/tidak diketahui dari tujuh SOP? Mengapa dua SOP tersebut representatif untuk pilot?
 
-**Gate M2:** Semantik kedua pilot v1 disetujui PI; BPMN v2 berbasis template dan graph v2 telah dibangun/di-ingest setelah reset penuh database pada 2026-11-17. Review PI terhadap tampilan v2 masih menunggu sebelum versi baru dibekukan. Penerimaan sumber/izin dan penutupan XSD/modeler merupakan keputusan lingkup, bukan klaim verifikasi independen atau pemeriksaan tambahan.
+**Gate M2:** `APPROVED`. Manifest BPMN v2 beku mencatat persetujuan PI, versi, dan checksum. Penerimaan sumber dan penutupan pemeriksaan XSD/modeler berlaku untuk lingkup pilot.
 
 ---
 
@@ -181,7 +183,7 @@ Schema v0.1 disetujui PI. Rincian implementasi parser, mapper, dan ingestion ada
 | `M3-10` | Provenance graph menyimpan ID SOP/model, ID BPMN, berkas sumber, dan hash; traceability sumber tersedia dalam CSV. |
 | `M3-11` | N/A — backup/restore dikeluarkan dari lingkup atas arahan PI (2026-11-17); reset DB tetap perlu otorisasi eksplisit. |
 
-**Gate M3:** ingest dan fidelity graph pilot selesai. Constraint/index Neo4j dan fixture DB sintetis masih perlu ditangani sebelum Text-to-Cypher.
+**Gate M3:** Ingest, fidelity, konstrain, indeks, dan fixture sintetis selesai secara teknis. Bukti verifikasi pada server baru berstatus `PENDING_REVIEW`; lihat tracker engineering.
 
 ---
 
@@ -192,21 +194,21 @@ Rincian pipeline, safety controls, evidence, dan logging mengikuti M3 Text-to-Cy
 | Task ID | Ringkasan / bukti |
 |---|---|
 | `M4-01` | Kontrak request/output dan trace lokal dibuat; lihat `docs/text_to_cypher_contract.md`. |
-| `M4-02` | Katalog factual, sequential, conditional, multi-hop, paraphrase, dan unanswerable masih menunggu rancangan dan review PI. |
+| `M4-02` | Katalog 12 kasus dan jawaban acuan disetujui PI untuk eksplorasi dua SOP. |
 | `M4-03` | Entity/SOP aliases dan kebijakan ambiguitas berbasis evidence. |
-| `M4-04` | Prompt v1 Bahasa Indonesia dan konteks skema aktual tersedia; adapter `neo4j-graphrag` memakai `OpenAILLM` untuk endpoint OpenAI-compatible. API key/model belum diisi dan penggunaan eksternal belum disetujui. |
-| `M4-05` | Trace menyimpan query dan hasil validasi; validasi selalu terjadi sebelum eksekusi. |
+| `M4-04` | Prompt v3 memakai inventaris ID BPMN dan pola graph. Pilot eksplorasi memakai deepseek-flash dengan izin PI. |
+| `M4-05` | Trace lokal mencatat query, parameter tervalidasi, jumlah baris, dan alasan penolakan. |
 | `M4-06` | Validasi allowlist/skema, larangan mutasi, `EXPLAIN`, routing `READ`, batas hasil, timeout, dan tes penolakan query diterapkan. Neo4j Community memakai kredensial Compose; akun tetap admin pada tingkat DB, sedangkan pembatasan query berada di lapisan aplikasi. |
-| `M4-07` | Pemeriksaan syntax `EXPLAIN`, hasil eksekusi, penolakan skema, dan evaluasi semantic dipisah; evaluasi semantic menunggu test set. |
+| `M4-07` | Evaluasi eksplorasi membedakan validasi skema/sintaks, hasil eksekusi, dan ketepatan semantik. |
 | `M4-08` | Parameter skalar, batas hasil, timeout, dan latensi retrieval diterapkan. |
 | `M4-09` | Evidence mempertahankan provenance dan abstain bila provenance/ID evidence tidak valid. |
-| `M4-10` | Prompt jawaban grounded dan jalur abstain tersedia melalui `GraphRAG`; belum ada panggilan LLM eksternal. |
+| `M4-10` | GraphRAG menghasilkan jawaban dengan evidence dan abstain. Kedua jalur diuji dengan LLM. |
 | `M4-11` | Error query, provider, syntax, retrieval, dan evidence memiliki kategori; diuji secara lokal. |
-| `M4-12` | Trace mendukung latensi, token, dan estimasi biaya per tahap bila dilaporkan provider; belum ada nilai provider nyata. |
+| `M4-12` | Run mencatat latensi dan token per tahap. Estimasi biaya tidak tersedia. |
 
 Text-to-Cypher adalah graph-based retrieval, bukan sinonim untuk semua varian GraphRAG.
-**Status 2026-11-17:** Pipeline `neo4j-graphrag` memakai `Text2CypherRetriever`, `OpenAILLM`, dan `GraphRAG`; 39 unit test, Ruff, dan smoke lokal lulus (`results/m4/graphrag_local_smoke.json`). PI menetapkan Neo4j Community self-hosted; driver memakai kredensial Compose. Smoke menguji `EXPLAIN` dan query ber-routing `READ` tanpa panggilan LLM. Community tidak menyediakan role reader, sehingga akun tetap admin pada tingkat DB dan guardrail bekerja pada lapisan aplikasi. API key/model belum dikonfigurasi dan penggunaan endpoint eksternal belum disetujui; M4 masih menunggu gate PI untuk LLM, penggunaan data/biaya, dan test set.
-**Gate M4:** PI menyetujui provider/model, aturan penggunaan data dan biaya, prompt serta katalog pertanyaan sebelum panggilan LLM dan evaluasi.
+**Status 2026-11-23:** Prompt v3, pemeriksaan provenance, dan perbaikan validator map/slice terverifikasi. Suite lulus 52 tes. Run eksplorasi dan uji tambahan PILOT-04 memiliki trace. Hasil menunggu review PI.
+**Gate M4:** Izin PI untuk model, prompt, data, biaya, dan katalog mencakup run eksplorasi yang tercatat di decision log. Bukti implementasi tetap `PENDING_REVIEW`.
 
 ---
 
@@ -219,7 +221,7 @@ Text-to-Cypher adalah graph-based retrieval, bukan sinonim untuk semua varian Gr
 ## Checklist tindakan
 
 - [ ] `M5-01` **Tetapkan tujuan pilot.** **Lakukan:** pilih apakah pilot memeriksa fidelity, Text-to-Cypher reliability, answer accuracy, atau efisiensi; hindari banyak klaim dari sedikit soal. **Bukti:** `docs/pilot_test_plan.md`. **Approval:** PI.
-- [ ] `M5-02` **Susun ground truth pilot.** **Lakukan:** setiap pertanyaan punya SOP ID, expected answer, node/edge/condition yang mendukung, answerable flag; reviewed by PI (dan ahli SOP bila mungkin). **Bukti:** `data/evaluation/pilot_ground_truth.csv`. **Done:** label punya provenance.
+- [x] `M5-02` **Susun ground truth pilot.** **Lakukan:** setiap pertanyaan punya SOP ID, expected answer, node/edge/condition yang mendukung, answerable flag; reviewed by PI (dan ahli SOP bila mungkin). **Bukti:** `data/evaluation/pilot_ground_truth.csv`. **Done:** label punya provenance.
 - [ ] `M5-03` **Buat distribusi kategori.** **Lakukan:** hitung factual/sequential/conditional/multi-hop/unanswerable; hanya pertanyaan yang disokong dokumen masuk kategori answerable. **Bukti:** dataset summary. **Done:** tidak ada “kondisi palsu” disisipkan ke SOP nyata.
 - [ ] `M5-04` **Buat metrik per lapisan.** **Lakukan:** graph fidelity (node/edge/path/condition), retrieval (success/evidence precision–recall), generation (correctness/faithfulness/abstention), operational (latency/tokens). **Bukti:** metric definitions, numerator/denominator. **Approval:** PI.
 - [ ] `M5-05` **Tentukan evaluasi manual.** **Lakukan:** rubric benar/sebagian/salah, relevansi evidence, kesalahan alur; dua penilai bila tersedia. **Bukti:** `docs/annotation_guide.md`. **Done:** penilaian tidak ambigu.
@@ -232,6 +234,8 @@ Text-to-Cypher adalah graph-based retrieval, bukan sinonim untuk semua varian Gr
 
 > [!question] Pertanyaan review PI — M5
 > Apakah kesalahan berasal dari BPMN, graph, Cypher, atau LLM? Apakah pertanyaan kondisional benar-benar ada datanya? Apakah baseline akan menerima fakta yang identik? Apa yang belum dapat disimpulkan dari dua SOP pilot?
+
+**Status M5:** Katalog berstatus `APPROVED` untuk eksplorasi. Rencana, rubrik, ringkasan, analisis kesalahan dan rancangan baseline berstatus `PENDING_REVIEW`. Run terakhir mencatat 7 benar, 2 sebagian, 2 abstain sesuai, dan 1 gagal. Uji PILOT-04 setelah perbaikan slice lulus pada run tersendiri. Lihat [laporan pilot](GraphRAG_Implementation/docs/pilot_evaluation_report.md).
 
 **Gate M5:** PI memeriksa data uji, subset hasil mentah, error cases dan rerun satu contoh sebelum menerima laporan.
 
@@ -327,11 +331,11 @@ Risiko/kegagalan; keputusan PI + tanggal:
 |---|---|---|---|
 | GOV | Roles, evidence policy, task registry | TODO | ☐ |
 | M0 | Repository reproducible + smoke test Neo4j | COMPLETE (2026-11-15) | ✓ |
-| M1 | Literature matrix + bukti indeks Scopus | TODO | ☐ |
-| M2 | 2 BPMN pilot + traceability SOP | v1 disetujui; v2 berbasis template sudah divalidasi dan menunggu review PI | ✓ semantik v1 / ☐ review v2 |
-| M3 | Schema v0.1 + Neo4j graph/fidelity | Graph v2 berisi 43 node/70 relasi setelah reset penuh; hardening DB masih terbuka | ✓ schema / ✓ graph v2 |
-| M4 | Text-to-Cypher + evidence-grounded answers | Driver Community memakai kredensial Compose dan guardrail aplikasi; menunggu persetujuan endpoint/biaya LLM serta test set | ☐ |
-| M5 | Pilot dataset + raw logs + error analysis | BLOCKED: M4 approval | ☐ |
+| M1 | Matriks, kartu bacaan, rubrik BPMN dan log Scopus | PENDING_REVIEW (2026-11-24) | ☐ |
+| M2 | 2 BPMN pilot + traceability SOP | BPMN v2 disetujui dan dibekukan | ✓ |
+| M3 | Schema v0.1 + Neo4j graph/fidelity | 43 node dan 70 relasi; konstrain, indeks, dan fixture terverifikasi | ✓ skema / bukti server baru `PENDING_REVIEW` |
+| M4 | Text-to-Cypher + evidence-grounded answers | Prompt v3 dan validator map/slice diuji | ✓ izin run / hasil `PENDING_REVIEW` |
+| M5 | Pilot dataset + raw logs + error analysis | Run 12 kasus dan uji tambahan PILOT-04 selesai | ✓ katalog / hasil `PENDING_REVIEW` |
 | M6 | Feasibility decision | BLOCKED: M1–M5 | ☐ |
 
 ## Keputusan awal yang perlu disiapkan PI

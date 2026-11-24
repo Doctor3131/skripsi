@@ -1,22 +1,16 @@
 # Verifikasi Scopus — M1
 
-Tanggal pembukaan M1: 2026-11-17.
+Pemeriksaan publik pada 2026-11-24. Pencarian memakai DOI dan judul persis untuk menemukan halaman dokumen Scopus atau bukti bibliografi yang menyertakan EID dan DOI yang cocok. Halaman penerbit mengonfirmasi metadata dan, pada tiga jurnal, cakupan pada level venue. Sesi ini belum mendapatkan record artikel Scopus yang dapat dicocokkan untuk kelima studi yang dibaca. Tidak ada artikel yang ditetapkan `CONFIRMED_ARTICLE` atau `NOT_INDEXED`.
 
-Status artikel awal: `NOT_VERIFIED`. Metadata publikasi awal dicocokkan dengan halaman penerbit/repositori yang tercantum di `literature_matrix.csv`; pemeriksaan ini **bukan** bukti bahwa artikel tertentu terindeks Scopus. Tidak ada akses/rekaman Scopus yang digunakan pada pemeriksaan awal ini. Untuk buku, Scopus tidak berlaku sebagai status indeks artikel; buku dicatat sebagai `N/A_BOOK` dan metadata penerbit/ISBN diverifikasi terpisah.
-
-| Paper ID | Publikasi/record yang diperiksa | Status artikel Scopus | Bukti dan tindak lanjut |
+| ID | Kunci pencarian | Status | Bukti yang diperiksa |
 |---|---|---|---|
-| P-BPMN-LPG | AIS eLibrary / DOI 10.62036/ISD.2022.17 | NOT_VERIFIED | Metadata prosiding terkonfirmasi pada record AIS eLibrary. Cari record artikel langsung di Scopus; keberadaan venue/prosiding saja tidak cukup. |
-| P-BPLLM | Springer, DOI 10.1007/s10844-024-00898-1 | NOT_VERIFIED | Artikel dan metadata volume/halaman terkonfirmasi pada halaman penerbit. Verifikasi record artikel Scopus masih diperlukan. |
-| P-T2C | MDPI, DOI 10.3390/fi16120438 | NOT_VERIFIED | Artikel terkonfirmasi pada halaman penerbit. Jangan menyimpulkan indeks artikel dari status jurnal; verifikasi DOI/judul sebagai record artikel. |
-| P-GRAPHRAG | arXiv:2404.16130 | NOT_VERIFIED | Record preprint arXiv terkonfirmasi. Periksa apakah terdapat versi publikasi lain sebelum menentukan status indeks. |
+| P-BPMN-LPG | 10.62036/ISD.2022.17 | NOT_VERIFIED | [Record prosiding AIS](https://aisel.aisnet.org/isd2014/proceedings2022/knowledge/2/) mengonfirmasi bibliografi. Record indeks artikel belum ditemukan. |
+| P-BPLLM | 10.1007/s10844-024-00898-1 | VENUE_ONLY | [Springer, Journal information](https://link.springer.com/journal/10844#journal-information) mencantumkan Scopus. |
+| P-T2C | 10.3390/fi16120438 | VENUE_ONLY | [MDPI, Indexing & Archiving](https://www.mdpi.com/journal/futureInternet/indexing) mencantumkan Scopus. [Repositori Regensburg](https://epub.uni-regensburg.de/59695/) mengonfirmasi identitas artikel. |
+| P-GRAPHRAG-V1 | arXiv:2404.16130v1 | NOT_VERIFIED | [arXiv v1](https://arxiv.org/abs/2404.16130v1), metadata preprint pertama. |
+| P-GRAPHRAG | arXiv:2404.16130v2 | NOT_VERIFIED | [arXiv v2](https://arxiv.org/abs/2404.16130v2), cocok dengan tanggal revisi dan penulis di PDF lokal. |
+| P-BPMN-QUALITY | 10.1007/s10270-024-01171-3 | VENUE_ONLY | [Springer, Journal information](https://link.springer.com/journal/10270#journal-information) mencantumkan Scopus. |
 
-## Buku dalam korpus bacaan
+Tindak lanjut melalui akses Scopus institusi: cari DOI atau judul persis, cocokkan DOI, penulis, dan tahun dengan record publikasi, lalu catat tanggal, URL dokumen/EID dan ekspor metadata yang diizinkan. Ketiadaan hasil pencarian publik tetap berstatus `NOT_VERIFIED` atau `VENUE_ONLY` sesuai bukti.
 
-| Paper ID | Buku / penerbit | Status indeks artikel | Bukti bibliografi |
-|---|---|---|---|
-| BOOK-KG-PRACT | *Building Knowledge Graphs: A Practitioner’s Guide*, O’Reilly Media | N/A_BOOK | ISBN 978-1-098-12711-4 tercetak di PDF lokal; metadata edisi pertama 2023 dicocokkan dengan penerbit. |
-| BOOK-GRAPHRAG | *Essential GraphRAG*, Manning Publications | N/A_BOOK | ISBN 9781633436268 dan metadata 2025 dicocokkan dengan Manning serta PDF lokal. |
-| BOOK-ADV-RAG | *Advanced Retrieval-Augmented Generation*, Wiley-IEEE Press | N/A_BOOK | DOI buku 10.1002/9781394374717 dan ISBN cocok dengan Wiley serta halaman identifikasi PDF lokal. |
-
-Untuk setiap pencarian lanjutan, catat tanggal akses, query (DOI/judul), URL record artikel yang tepat, dan tangkapan/ekspor metadata yang diizinkan. Gunakan `CONFIRMED_ARTICLE`, `VENUE_ONLY`, `NOT_INDEXED`, atau `NOT_VERIFIED` hanya sesuai bukti artikel, bukan reputasi venue.
+Ketiga buku berstatus `N/A_BOOK`. Identitas penerbit dan ISBN tiap edisi tercatat di [matriks literatur](literature_matrix.csv).

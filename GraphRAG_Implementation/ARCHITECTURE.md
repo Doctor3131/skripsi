@@ -20,12 +20,14 @@ GraphRAG_Implementation/
 ├── pyproject.toml          # Package metadata, dependencies, and tool config
 ├── uv.lock                 # Resolved dependency versions
 ├── docs/
-│   ├── bpmn_graph_schema_proposal.md  # Unapproved graph schema proposal
+│   ├── bpmn_graph_schema_proposal.md  # Historical proposal for approved schema v0.1
 │   ├── decision_log.md               # Recorded project decisions/evidence
 │   └── implementation_task_tracker.md # Milestones and status
-├── results/                # Generated run outputs; currently placeholder only
+├── prompts/                # Versioned query and answer prompts
+├── scripts/                # Ingest, smoke tests, and evaluation runners
+├── results/                # Local validation, ingest, and evaluation runs
 ├── src/fsm_graphrag/
-│   ├── bpmn/               # BPMN model, parser, validation, draft mapping
+│   ├── bpmn/               # BPMN model, parser, validation, graph mapping
 │   ├── config.py           # Environment settings and validation
 │   ├── logging_config.py   # Structured JSON logging setup
 │   └── neo4j_smoke.py      # Read-only Neo4j connectivity check
@@ -49,11 +51,11 @@ GraphRAG_Implementation/
 - `tests/fixtures/` contains synthetic examples for repeatable unit tests; it is
   not empirical SOP data.
 - `../data/raw/` stores SOP text originals and `../data/flowchart/` stores
-  corresponding SOP flowcharts. Use both when creating or revising BPMN in
+  corresponding SOP flowcharts. Use the narrative PDF for sequence and conditions and the DOCX for actor and metadata context when revising BPMN in
   `../data/bpmn/`; record disagreements for researcher review instead of
   resolving them automatically.
 - Keep raw and derived research datasets out of version control unless their
   inclusion is explicitly approved. The workspace-root `.gitignore` protects
   the shared data directories while retaining `.gitkeep` placeholders.
-- The proposed BPMN graph mapping is a draft. Do not use it for Neo4j ingestion
-  until the researcher approves the schema.
+- Schema v0.1 is approved and serves the two frozen BPMN v2 pilots.
+  See the [tracker](docs/implementation_task_tracker.md) for ingestion evidence.

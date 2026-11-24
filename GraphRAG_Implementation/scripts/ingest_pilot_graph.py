@@ -253,6 +253,47 @@ def _group_rows(projections: list[dict]) -> tuple[dict[str, list[dict]], dict[st
 
 def _validate_graph(session, projections: list[dict]) -> dict:
     model_ids = [projection["model_id"] for projection in projections]
+    node_groups, relationship_groups = _group_rows(projections)
+    expected_nodes = {
+        (label, row["graph_id"]): _stored_properties(row["properties"])
+        for label, rows in node_groups.items()
+        for row in rows
+    }
+    expected_relationships = {
+        (kind, row["graph_id"], row["source_id"], row["target_id"]): _stored_properties(
+            row["properties"]
+        )
+        for kind, rows in relationship_groups.items()
+        for row in rows
+    }
+    actual_nodes = list(
+        session.run(
+            "MATCH (n) WHERE n.model_id IN $ids RETURN labels(n) AS labels, properties(n) AS props",
+            ids=model_ids,
+        )
+    )
+    actual_relationships = list(
+        session.run(
+            "MATCH (s)-[r]->(t) WHERE r.model_id IN $ids "
+            "RETURN type(r) AS kind, s.graph_id AS source, t.graph_id AS target, "
+            "properties(r) AS props",
+            ids=model_ids,
+        )
+    )
+    nodes_by_id = {
+        (row["labels"][0], row["props"].get("graph_id")): row["props"]
+        for row in actual_nodes
+        if len(row["labels"]) == 1
+    }
+    relationships_by_id = {
+        (row["kind"], row["props"].get("graph_id"), row["source"], row["target"]): row["props"]
+        for row in actual_relationships
+    }
+    exact_nodes = len(actual_nodes) == len(expected_nodes) and nodes_by_id == expected_nodes
+    exact_relationships = (
+        len(actual_relationships) == len(expected_relationships)
+        and relationships_by_id == expected_relationships
+    )
     relationship_counts = [
         dict(record)
         for record in session.run(
@@ -365,11 +406,32 @@ def _validate_graph(session, projections: list[dict]) -> dict:
         "seluruh_akhir_terjangkau": paths_match,
         "elemen_tanpa_provenance": missing_provenance,
         "provenance_lengkap": missing_provenance == 0,
-        "validasi_graph_lulus": relationship_counts_match
+        "node_dan_properti_cocok": exact_nodes,
+        "relasi_endpoint_dan_properti_cocok": exact_relationships,
+        "validasi_graph_lulus": exact_nodes
+        and exact_relationships
+        and relationship_counts_match
         and special_flows_match
         and paths_match
         and missing_provenance == 0,
     }
+
+
+def _stored_properties(properties: dict) -> dict:
+    # Neo4j menghilangkan properti null dan mengembalikan array sebagai list.
+    return {
+        key: list(value) if isinstance(value, tuple) else value
+        for key, value in properties.items()
+        if value is not None
+    }
+
+
+def _write_and_validate(tx: ManagedTransaction, projections: list[dict]) -> tuple[dict, dict]:
+    counts = _write_projection(tx, *_group_rows(projections))
+    validation = _validate_graph(tx, projections)
+    if not validation["validasi_graph_lulus"]:
+        raise RuntimeError("Validasi graph gagal: " + json.dumps(validation, ensure_ascii=False))
+    return counts, validation
 
 
 def main() -> int:
@@ -406,15 +468,12 @@ def main() -> int:
         if record["model_id"] in model_ids
     )
 
-    node_groups, relationship_groups = _group_rows(projections)
     with GraphDatabase.driver(
         settings.neo4j_uri,
         auth=(settings.neo4j_user, settings.neo4j_password),
     ) as driver:
         with driver.session(database=settings.neo4j_database) as session:
-            write_counts = session.execute_write(
-                _write_projection, node_groups, relationship_groups
-            )
+            write_counts, graph_validation = session.execute_write(_write_and_validate, projections)
             post_state = list(
                 session.run(
                     "MATCH (n) WHERE n.sop_id IN $sop_ids "
@@ -440,12 +499,6 @@ def main() -> int:
                     f"relasi {relationship_totals}/{actual_relationship_total}"
                 )
             after = [dict(record) for record in post_state]
-            graph_validation = _validate_graph(session, projections)
-            if not graph_validation["validasi_graph_lulus"]:
-                raise RuntimeError(
-                    "Validasi graph pasca-ingest gagal: "
-                    + json.dumps(graph_validation, ensure_ascii=False)
-                )
 
     report = {
         "status": "INGEST_LULUS",
@@ -474,10 +527,7 @@ def main() -> int:
             }
             for projection in projections
         ],
-        "catatan": (
-            "Ingest memakai MERGE tanpa penghapusan; reset penuh sebelum run ini "
-            "tercatat di results/m2/database_reset_report.json."
-        ),
+        "catatan": "Ingest dan validasi graf dalam satu transaksi tanpa penghapusan.",
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

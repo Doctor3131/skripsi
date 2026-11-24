@@ -1251,8 +1251,12 @@ def main() -> None:
             }
         )
     approved = previous_manifest.get("status") == "DISETUJUI_PI_DIBEKUKAN" and {
-        item["model_id"]: item["bpmn_sha256"] for item in previous_manifest.get("models", [])
-    } == {item["model_id"]: item["bpmn_sha256"] for item in manifest["models"]}
+        item["model_id"]: (item["bpmn_sha256"], item.get("preview_sha256"))
+        for item in previous_manifest.get("models", [])
+    } == {
+        item["model_id"]: (item["bpmn_sha256"], item["preview_sha256"])
+        for item in manifest["models"]
+    }
     if approved:
         manifest["status"] = previous_manifest["status"]
         manifest["persetujuan_pi"] = previous_manifest["persetujuan_pi"]

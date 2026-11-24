@@ -44,3 +44,5 @@ GraphRAG_skripsi/
 4. Setelah review peneliti, simpan versi yang disetujui di `approved/`.
 
 Folder kosong dipertahankan dengan `.gitkeep`. Ikuti [panduan dan checklist penyusunan skripsi](AGENTS_SKRIPSI.md) untuk gate, format handoff, dan kriteria selesai. Sumber data bersama berada di `../data/`; catatan engineering tetap berada di `../GraphRAG_Implementation/`.
+
+Status engineering dan bukti BPMN v2 beku ada di [tracker proyek](../GraphRAG_Implementation/docs/implementation_task_tracker.md). [Laporan pilot](../GraphRAG_Implementation/docs/pilot_evaluation_report.md) berstatus `PENDING_REVIEW` dan tersedia untuk menelusuri rancangan evaluasi Bab III.

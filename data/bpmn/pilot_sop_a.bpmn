@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_cuti_v2" targetNamespace="https://fsm.undip.ac.id/graphrag/bpmn/pilot/cuti-akademik/v2" exporter="FSM GraphRAG deterministic pilot generator" exporterVersion="0.2">
   <bpmn:process id="Process_CutiAkademik" name="Permohonan Izin Cuti Akademik" isExecutable="false">
     <bpmn:documentation>ID SOP proyek: FSM-SOP-CUTI-AKADEMIK. ID model: FSM-SOP-CUTI-AKADEMIK-BPMN-v2. Versi sumber: header-created-2024-12-24_revision-not-stated. PDF acuan: SOP_Izin_Cuti_Akademik.pdf (SHA-256 4b01cc7e3916d21c6294bf269d7d0b5061a48675b228421e4329559ca15a81d5). Tabel pelengkap: SOP Permohonan Izin Cuti Akademik_rev.docx (SHA-256 11204afb53e39709a193e75ecddd6238f30df999b6fdee8096c4275c884d4828). Waktu pemrosesan maksimal: tiga hari kerja. PDF menjadi acuan urutan dan kondisi. Tabel DOCX melengkapi informasi pelaksana. Metadata pengesahan DOCX yang menyebut Rektor dicatat sebagai konflik metadata; aktivitas penandatanganan mengikuti uraian proses PDF yang menyebut Dekan.</bpmn:documentation>
@@ -32,12 +32,21 @@
       <bpmn:incoming>Flow_Cuti_00_01</bpmn:incoming>
       <bpmn:outgoing>Flow_Cuti_01_02</bpmn:outgoing>
       <bpmn:ioSpecification id="Io_Task_IsiFormCuti">
-        <bpmn:dataInput id="Inputs_Task_IsiFormCuti" />
-        <bpmn:inputSet id="InputSets_Task_IsiFormCuti" />
-        <bpmn:outputSet id="OutputSets_Task_IsiFormCuti" />
+        <bpmn:dataInputs id="Inputs_Task_IsiFormCuti">
+          <bpmn:dataInput id="Input_BerkasCuti" name="Berkas persyaratan cuti" />
+        </bpmn:dataInputs>
+        <bpmn:inputSets id="InputSets_Task_IsiFormCuti">
+          <bpmn:inputSet id="InputSet_Task_IsiFormCuti">
+            <bpmn:dataInputRefs>Input_BerkasCuti</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+        </bpmn:inputSets>
+        <bpmn:outputSets id="OutputSets_Task_IsiFormCuti">
+          <bpmn:outputSet id="OutputSet_Task_IsiFormCuti" />
+        </bpmn:outputSets>
       </bpmn:ioSpecification>
       <bpmn:dataInputAssociation id="DA_Task_IsiFormCuti_Input_BerkasCuti">
         <bpmn:sourceRef>Ref_BerkasPersyaratanCuti</bpmn:sourceRef>
+        <bpmn:targetRef>Input_BerkasCuti</bpmn:targetRef>
       </bpmn:dataInputAssociation>
     </bpmn:userTask>
     <bpmn:userTask id="Task_MintaPersetujuanProdi" name="Meminta persetujuan dan tanda tangan Ketua Program Studi">
@@ -58,11 +67,20 @@
       <bpmn:incoming>Flow_Cuti_Lengkap</bpmn:incoming>
       <bpmn:outgoing>Flow_Cuti_05_06</bpmn:outgoing>
       <bpmn:ioSpecification id="Io_Task_TandaTanganDekan">
-        <bpmn:dataOutput id="Outputs_Task_TandaTanganDekan" />
-        <bpmn:inputSet id="InputSets_Task_TandaTanganDekan" />
-        <bpmn:outputSet id="OutputSets_Task_TandaTanganDekan" />
+        <bpmn:dataOutputs id="Outputs_Task_TandaTanganDekan">
+          <bpmn:dataOutput id="Output_SuratIzinDekan" name="Surat Izin Dekan" />
+        </bpmn:dataOutputs>
+        <bpmn:inputSets id="InputSets_Task_TandaTanganDekan">
+          <bpmn:inputSet id="InputSet_Task_TandaTanganDekan" />
+        </bpmn:inputSets>
+        <bpmn:outputSets id="OutputSets_Task_TandaTanganDekan">
+          <bpmn:outputSet id="OutputSet_Task_TandaTanganDekan">
+            <bpmn:dataOutputRefs>Output_SuratIzinDekan</bpmn:dataOutputRefs>
+          </bpmn:outputSet>
+        </bpmn:outputSets>
       </bpmn:ioSpecification>
       <bpmn:dataOutputAssociation id="DA_Task_TandaTanganDekan_Output_SuratIzinDekan">
+        <bpmn:sourceRef>Output_SuratIzinDekan</bpmn:sourceRef>
         <bpmn:targetRef>Ref_SuratIzinDekan</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
     </bpmn:userTask>
@@ -71,24 +89,42 @@
       <bpmn:incoming>Flow_Cuti_05_06</bpmn:incoming>
       <bpmn:outgoing>Flow_Cuti_06_07</bpmn:outgoing>
       <bpmn:ioSpecification id="Io_Task_BeriNomorSurat">
-        <bpmn:dataInput id="Inputs_Task_BeriNomorSurat" />
-        <bpmn:inputSet id="InputSets_Task_BeriNomorSurat" />
-        <bpmn:outputSet id="OutputSets_Task_BeriNomorSurat" />
+        <bpmn:dataInputs id="Inputs_Task_BeriNomorSurat">
+          <bpmn:dataInput id="Input_SuratUntukNomor" name="Surat Izin Dekan" />
+        </bpmn:dataInputs>
+        <bpmn:inputSets id="InputSets_Task_BeriNomorSurat">
+          <bpmn:inputSet id="InputSet_Task_BeriNomorSurat">
+            <bpmn:dataInputRefs>Input_SuratUntukNomor</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+        </bpmn:inputSets>
+        <bpmn:outputSets id="OutputSets_Task_BeriNomorSurat">
+          <bpmn:outputSet id="OutputSet_Task_BeriNomorSurat" />
+        </bpmn:outputSets>
       </bpmn:ioSpecification>
       <bpmn:dataInputAssociation id="DA_Task_BeriNomorSurat_Input_SuratUntukNomor">
         <bpmn:sourceRef>Ref_SuratIzinDekan</bpmn:sourceRef>
+        <bpmn:targetRef>Input_SuratUntukNomor</bpmn:targetRef>
       </bpmn:dataInputAssociation>
     </bpmn:userTask>
     <bpmn:userTask id="Task_PerbaruiStatus" name="Memperbarui status mahasiswa, mengarsipkan, dan mengirim surat">
       <bpmn:incoming>Flow_Cuti_06_07</bpmn:incoming>
       <bpmn:outgoing>Flow_Cuti_07_08</bpmn:outgoing>
       <bpmn:ioSpecification id="Io_Task_PerbaruiStatus">
-        <bpmn:dataInput id="Inputs_Task_PerbaruiStatus" />
-        <bpmn:inputSet id="InputSets_Task_PerbaruiStatus" />
-        <bpmn:outputSet id="OutputSets_Task_PerbaruiStatus" />
+        <bpmn:dataInputs id="Inputs_Task_PerbaruiStatus">
+          <bpmn:dataInput id="Input_SuratUntukArsip" name="Surat Izin Dekan" />
+        </bpmn:dataInputs>
+        <bpmn:inputSets id="InputSets_Task_PerbaruiStatus">
+          <bpmn:inputSet id="InputSet_Task_PerbaruiStatus">
+            <bpmn:dataInputRefs>Input_SuratUntukArsip</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+        </bpmn:inputSets>
+        <bpmn:outputSets id="OutputSets_Task_PerbaruiStatus">
+          <bpmn:outputSet id="OutputSet_Task_PerbaruiStatus" />
+        </bpmn:outputSets>
       </bpmn:ioSpecification>
       <bpmn:dataInputAssociation id="DA_Task_PerbaruiStatus_Input_SuratUntukArsip">
         <bpmn:sourceRef>Ref_SuratIzinDekan</bpmn:sourceRef>
+        <bpmn:targetRef>Input_SuratUntukArsip</bpmn:targetRef>
       </bpmn:dataInputAssociation>
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="Gateway_PilihanPengambilan" name="Mahasiswa memilih mengambil surat di loket?" default="Flow_Cuti_TidakDiambil">
@@ -101,12 +137,21 @@
       <bpmn:incoming>Flow_Cuti_PilihDiambil</bpmn:incoming>
       <bpmn:outgoing>Flow_Cuti_08_Selesai</bpmn:outgoing>
       <bpmn:ioSpecification id="Io_Task_AmbilSuratCuti">
-        <bpmn:dataInput id="Inputs_Task_AmbilSuratCuti" />
-        <bpmn:inputSet id="InputSets_Task_AmbilSuratCuti" />
-        <bpmn:outputSet id="OutputSets_Task_AmbilSuratCuti" />
+        <bpmn:dataInputs id="Inputs_Task_AmbilSuratCuti">
+          <bpmn:dataInput id="Input_SuratUntukDiambil" name="Surat Izin Dekan" />
+        </bpmn:dataInputs>
+        <bpmn:inputSets id="InputSets_Task_AmbilSuratCuti">
+          <bpmn:inputSet id="InputSet_Task_AmbilSuratCuti">
+            <bpmn:dataInputRefs>Input_SuratUntukDiambil</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+        </bpmn:inputSets>
+        <bpmn:outputSets id="OutputSets_Task_AmbilSuratCuti">
+          <bpmn:outputSet id="OutputSet_Task_AmbilSuratCuti" />
+        </bpmn:outputSets>
       </bpmn:ioSpecification>
       <bpmn:dataInputAssociation id="DA_Task_AmbilSuratCuti_Input_SuratUntukDiambil">
         <bpmn:sourceRef>Ref_SuratIzinDekan</bpmn:sourceRef>
+        <bpmn:targetRef>Input_SuratUntukDiambil</bpmn:targetRef>
       </bpmn:dataInputAssociation>
     </bpmn:userTask>
     <bpmn:endEvent id="End_Cuti_Terkirim" name="Surat telah dikirim; proses layanan selesai">
@@ -122,30 +167,30 @@
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_Cuti_01_02" sourceRef="Task_IsiFormCuti" targetRef="Task_MintaPersetujuanProdi" />
     <bpmn:sequenceFlow id="Flow_Cuti_02_03" sourceRef="Task_MintaPersetujuanProdi" targetRef="Task_SerahkanKeDekan" />
-    <bpmn:sequenceFlow id="Flow_Cuti_03_04" name="Kemudian didisposisikan ke Subbag Akademik dan Kemahasiswaan" sourceRef="Task_SerahkanKeDekan" targetRef="Task_PeriksaKelengkapan">
+    <bpmn:sequenceFlow id="Flow_Cuti_03_04" sourceRef="Task_SerahkanKeDekan" targetRef="Task_PeriksaKelengkapan" name="Kemudian didisposisikan ke Subbag Akademik dan Kemahasiswaan">
       <bpmn:documentation>Setelah penyerahan, formulir didisposisikan ke Subbag Akademik dan Kemahasiswaan; pelaksana disposisi tidak disebutkan.</bpmn:documentation>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_Cuti_Lengkap" name="Jika persyaratan lengkap" sourceRef="Task_PeriksaKelengkapan" targetRef="Task_TandaTanganDekan">
-      <bpmn:documentation>Satu-satunya kelanjutan bersyarat yang disebutkan. Tidak ada alur untuk persyaratan tidak lengkap.</bpmn:documentation>
+    <bpmn:sequenceFlow id="Flow_Cuti_Lengkap" sourceRef="Task_PeriksaKelengkapan" targetRef="Task_TandaTanganDekan" name="Jika persyaratan lengkap">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">persyaratan lengkap</bpmn:conditionExpression>
+      <bpmn:documentation>Satu-satunya kelanjutan bersyarat yang disebutkan. Tidak ada alur untuk persyaratan tidak lengkap.</bpmn:documentation>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_Cuti_05_06" sourceRef="Task_TandaTanganDekan" targetRef="Task_BeriNomorSurat" />
     <bpmn:sequenceFlow id="Flow_Cuti_06_07" sourceRef="Task_BeriNomorSurat" targetRef="Task_PerbaruiStatus" />
     <bpmn:sequenceFlow id="Flow_Cuti_07_08" sourceRef="Task_PerbaruiStatus" targetRef="Gateway_PilihanPengambilan">
       <bpmn:documentation>SOP mengirim surat kepada mahasiswa, lalu menyebut bahwa mahasiswa dapat mengambilnya di loket.</bpmn:documentation>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_Cuti_PilihDiambil" name="Jika mahasiswa memilih mengambil surat" sourceRef="Gateway_PilihanPengambilan" targetRef="Task_AmbilSuratCuti">
-      <bpmn:documentation>Pilihan ini ditafsirkan dari kata ‘dapat’; PI menyetujui tafsir ini pada 2026-11-17.</bpmn:documentation>
+    <bpmn:sequenceFlow id="Flow_Cuti_PilihDiambil" sourceRef="Gateway_PilihanPengambilan" targetRef="Task_AmbilSuratCuti" name="Jika mahasiswa memilih mengambil surat">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">mahasiswa memilih mengambil surat di loket</bpmn:conditionExpression>
+      <bpmn:documentation>Pilihan ini ditafsirkan dari kata ‘dapat’; PI menyetujui tafsir ini pada 2026-11-17.</bpmn:documentation>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_Cuti_TidakDiambil" name="Surat dikirim; tidak diambil di loket" sourceRef="Gateway_PilihanPengambilan" targetRef="End_Cuti_Terkirim">
+    <bpmn:sequenceFlow id="Flow_Cuti_TidakDiambil" sourceRef="Gateway_PilihanPengambilan" targetRef="End_Cuti_Terkirim" name="Surat dikirim; tidak diambil di loket">
       <bpmn:documentation>Alur bawaan yang menutup proses setelah pengiriman; tidak menambah tugas/kegagalan baru.</bpmn:documentation>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_Cuti_08_Selesai" sourceRef="Task_AmbilSuratCuti" targetRef="End_Cuti_Diambil" />
-    <bpmn:dataObject id="Object_SuratIzinDekan" name="Surat Izin Dekan" />
-    <bpmn:dataObjectReference id="Ref_SuratIzinDekan" name="Surat Izin Dekan" dataObjectRef="Object_SuratIzinDekan" />
-    <bpmn:dataObjectReference id="Ref_BerkasPersyaratanCuti" name="Persyaratan: Form Cuti, transkrip, bukti SPP/UKT terakhir, fotokopi KTM, dan dokumen pendukung" dataObjectRef="Object_BerkasPersyaratanCuti" />
     <bpmn:dataObject id="Object_BerkasPersyaratanCuti" name="Persyaratan: Form Cuti, transkrip, bukti SPP/UKT terakhir, fotokopi KTM, dan dokumen pendukung" />
+    <bpmn:dataObjectReference id="Ref_BerkasPersyaratanCuti" dataObjectRef="Object_BerkasPersyaratanCuti" name="Persyaratan: Form Cuti, transkrip, bukti SPP/UKT terakhir, fotokopi KTM, dan dokumen pendukung" />
+    <bpmn:dataObject id="Object_SuratIzinDekan" name="Surat Izin Dekan" />
+    <bpmn:dataObjectReference id="Ref_SuratIzinDekan" dataObjectRef="Object_SuratIzinDekan" name="Surat Izin Dekan" />
   </bpmn:process>
   <bpmn:collaboration id="Collaboration_cuti">
     <bpmn:participant id="Participant_cuti" name="Permohonan Izin Cuti Akademik" processRef="Process_CutiAkademik" />
@@ -155,20 +200,20 @@
       <bpmndi:BPMNShape id="DI_Participant_cuti" bpmnElement="Participant_cuti" isHorizontal="true">
         <dc:Bounds x="180" y="80" width="2321" height="800" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DI_Lane_SubbagSumberDaya" bpmnElement="Lane_SubbagSumberDaya" isHorizontal="true">
-        <dc:Bounds x="210" y="680" width="2291" height="200" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DI_Lane_Dekan" bpmnElement="Lane_Dekan" isHorizontal="true">
-        <dc:Bounds x="210" y="480" width="2291" height="200" />
+      <bpmndi:BPMNShape id="DI_Lane_Mahasiswa" bpmnElement="Lane_Mahasiswa" isHorizontal="true">
+        <dc:Bounds x="210" y="80" width="2291" height="200" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Lane_SubbagAkademik" bpmnElement="Lane_SubbagAkademik" isHorizontal="true">
         <dc:Bounds x="210" y="280" width="2291" height="200" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DI_Lane_Mahasiswa" bpmnElement="Lane_Mahasiswa" isHorizontal="true">
-        <dc:Bounds x="210" y="80" width="2291" height="200" />
+      <bpmndi:BPMNShape id="DI_Lane_Dekan" bpmnElement="Lane_Dekan" isHorizontal="true">
+        <dc:Bounds x="210" y="480" width="2291" height="200" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_SubbagSumberDaya" bpmnElement="Lane_SubbagSumberDaya" isHorizontal="true">
+        <dc:Bounds x="210" y="680" width="2291" height="200" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Start_Cuti" bpmnElement="Start_Cuti">
@@ -219,14 +264,11 @@
           <dc:Bounds x="2260" y="200" width="86" height="30" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Ref_BerkasPersyaratanCuti" bpmnElement="Ref_BerkasPersyaratanCuti">
+        <dc:Bounds x="440" y="220" width="180" height="48" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Ref_SuratIzinDekan" bpmnElement="Ref_SuratIzinDekan">
         <dc:Bounds x="1260" y="620" width="180" height="48" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DI_Ref_BerkasPersyaratanCuti" bpmnElement="Ref_BerkasPersyaratanCuti">
-        <dc:Bounds x="440" y="306" width="180" height="48" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="477" y="378" width="126" height="53" />
-        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="DI_Flow_Cuti_00_01" bpmnElement="Flow_Cuti_00_01">
         <di:waypoint x="358" y="180" />
@@ -261,7 +303,7 @@
         <di:waypoint x="1248" y="580" />
         <di:waypoint x="1260" y="580" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1206" y="562" width="123" height="14" />
+          <dc:Bounds x="1202" y="562" width="130" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Flow_Cuti_05_06" bpmnElement="Flow_Cuti_05_06">
@@ -307,7 +349,7 @@
         <di:waypoint x="2285" y="180" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_DA_Task_IsiFormCuti_Input_BerkasCuti" bpmnElement="DA_Task_IsiFormCuti_Input_BerkasCuti">
-        <di:waypoint x="530" y="306" />
+        <di:waypoint x="530" y="220" />
         <di:waypoint x="530" y="222" />
         <di:waypoint x="530" y="222" />
         <di:waypoint x="530" y="223" />

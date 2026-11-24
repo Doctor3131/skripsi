@@ -1,5 +1,31 @@
 # Decision Log
 
+## 2026-11-23 — PI mengizinkan run v3 dan uji lanjutan
+
+- PI menyetujui run katalog dengan prompt v3, run ulang setelah revisi validator map, dan uji end-to-end terpisah untuk PILOT-04 setelah perbaikan slice. Hasil eksplorasi menunggu review PI. Lihat [laporan pilot](pilot_evaluation_report.md) untuk ID run, konfigurasi, dan penilaian.
+
+## 2026-11-23 — PI mengizinkan eksekusi pilot M4–M5
+
+- Menanggapi permintaan persetujuan atas protokol dan konfigurasi LLM yang terpasang, termasuk penggunaan data dan biaya panggilan pilot, PI menyatakan “oke laksanakan”. Lingkup run mencakup satu kasus awal dan katalog 12 kasus setelah uji awal lulus.
+- Uji awal pertama mencatat `EVIDENCE_PROVENANCE_INCOMPLETE`. Query berhasil dieksekusi, tetapi alias `activity_bpmn_id` dan `lane_bpmn_id` yang mengikuti contoh prompt v2 ditolak validator. Setelah kedua alias diterima dengan pemeriksaan provenance yang sama, uji ulang menjawab sesuai acuan dan memuat dua ID BPMN sumber. Prompt, model, dan skema tetap pada versi yang disetujui untuk pilot.
+
+## 2026-11-23 — Katalog 12 kasus diterima dan smoke Neo4j lulus
+
+- Setelah 12 pertanyaan dan edge case ditinjau dalam percakapan, PI menyatakan “oke, smoke test juga ok. lanjut”. Katalog disetujui untuk uji eksplorasi dua SOP.
+- Run `graphrag-smoke-20261123T051449436862Z` mencocokkan jumlah graph dengan laporan ingest: 32 node dan 54 relasi untuk cuti, 11 node dan 16 relasi untuk aktif setelah cuti. Retrieval menghasilkan masing-masing 8 dan 2 evidence dengan provenance yang cocok dengan manifest BPMN v2. Smoke memakai respons LLM tiruan.
+- Runner evaluasi menggunakan pipeline yang ada. Pertanyaan dan cakupan SOP dikirim ke tahap Text-to-Cypher, lalu evidence hasil retrieval ke tahap jawaban. Jawaban acuan tetap lokal untuk review. Konfigurasi model dan izin pemakaian endpoint masih menunggu keputusan PI.
+
+## 2026-11-23 — BPMN v2 dibekukan dan pilot Text-to-Cypher lokal dimulai
+
+- PI menyatakan “bpmn sudah aman” dalam percakapan 23 November dan memilih “Pilot lokal dulu”. Manifest mencatat persetujuan atas kedua BPMN v2 dan pratinjaunya. Checksum keempat artefak cocok dengan manifest, dan laporan validasi mencakup kedua checksum BPMN.
+- Laporan ingest terakhir mencatat 32 node dan 54 relasi untuk SOP cuti serta 11 node dan 16 relasi untuk SOP aktif setelah cuti. Checksum BPMN pada laporan cocok dengan manifest beku. Pemeriksaan ulang langsung dari sesi ini terhalang akses ke Bolt lokal.
+- Dua belas pertanyaan dan jawaban acuan di `../data/evaluation/pilot_ground_truth.csv` berstatus `PENDING_REVIEW`. PI perlu menyetujui katalog sebelum dipakai dalam evaluasi. Pilot ini memakai Neo4j lokal dan respons tiruan untuk smoke test, tanpa panggilan API LLM.
+
+## 2026-11-23 — Setup Neo4j pada server baru
+
+- PI meminta penghentian container `neo4j` sebelumnya dan penggunaan kembali port 7474/7687. Container lama dihentikan dan tetap tersedia. Instance Neo4j Community 5.26.5 untuk proyek dijalankan dengan nama Compose `fsm-graphrag`, volume baru, serta kedua port terikat ke localhost.
+- Graph eksplorasi dipulihkan melalui ingest BPMN pada volume baru. Hasil validasi dan langkah reproduksi dicatat di tracker engineering dan README. Persetujuan visual BPMN v2 masih menunggu PI.
+
 ## 2026-11-17 — Revisi BPMN v2 berbasis template dan reset graph penuh
 
 - **Arahan PI:** gunakan `data/bpmn/template_contoh.bpmn` sebagai basis struktur XML dan tampilan kedua BPMN pilot; ganti isi database proyek dengan graph baru.

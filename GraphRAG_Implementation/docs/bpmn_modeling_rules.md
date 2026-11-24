@@ -1,6 +1,6 @@
 # Aturan Pemodelan BPMN Pilot
 
-Status: model v1 `DISETUJUI PI DAN DIBEKUKAN` pada 2026-11-17; revisi struktur/tampilan v2 berbasis template berstatus `PENDING_REVIEW`. Checksum, cakupan persetujuan, dan riwayat revisi tercatat pada `results/m2/pilot_manifest.json`.
+Status: model v1 `DISETUJUI PI DAN DIBEKUKAN` pada 2026-11-17; revisi struktur/tampilan v2 disetujui PI dan dibekukan pada 2026-11-23. Checksum, cakupan persetujuan, dan riwayat revisi tercatat pada `results/m2/pilot_manifest.json`.
 
 ## Bahasa dan sumber
 
@@ -33,4 +33,4 @@ Status: model v1 `DISETUJUI PI DAN DIBEKUKAN` pada 2026-11-17; revisi struktur/t
 - **Arahan PI (2026-11-17):** gunakan `data/bpmn/template_contoh.bpmn` sebagai basis struktur XML dan tata letak, dengan isi proses pilot tetap mengikuti sumber dan keputusan semantik yang sudah disetujui.
 - ID model revisi: `FSM-SOP-CUTI-AKADEMIK-BPMN-v2` dan `FSM-SOP-AKTIF-SETELAH-CUTI-BPMN-v2`; nama elemen proses BPMN tetap stabil.
 - Pool, lane horizontal, ukuran shape dasar, label BPMN DI, dan routing ortogonal mengikuti pola template. Referensi `incoming`/`outgoing` dicantumkan agar struktur alur eksplisit.
-- v1 tetap tercatat sebagai revisi sebelumnya di manifest/decision log. Review PI terhadap tampilan v2 masih menunggu dan dicatat terpisah dari persetujuan semantik v1.
+- v1 tetap tercatat sebagai revisi sebelumnya di manifest/decision log. Persetujuan PI atas v2 tercatat terpisah dari persetujuan semantik v1.

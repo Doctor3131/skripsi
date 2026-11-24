@@ -1,6 +1,6 @@
 # SOP Source Audit — provisional, 2026-11-16
 
-**Status: `PENDING_REVIEW` (M2-02 partial).** Seven PDFs and seven DOCX files were inspected locally. The PI approved the PDF/DOCX pairings and directed generation of project-local IDs on 2026-11-16. The IDs are not official SOP numbers; date-based version labels come from DOCX headers and are not verified as authoritative. PI instruction covers local processing for this inventory task; source-owner rights remain unverified and external service use is not authorized. No source was modified or sent externally. Hashes, IDs, version labels, and authorization scope are in [`data_inventory.csv`](data_inventory.csv).
+**Audit sumber M2-02.** PI menerima sumber untuk lingkup eksplorasi pada 2026-11-17. Seven PDFs and seven DOCX files were inspected locally. The PI approved the PDF/DOCX pairings and directed generation of project-local IDs on 2026-11-16. The IDs are not official SOP numbers; date-based version labels come from DOCX headers and are not verified as authoritative. PI instruction covers local processing for this inventory task; source-owner rights remain unverified and this audit grants no external service authorization. No source was modified or sent externally. Hashes, IDs, version labels, and authorization scope are in [`data_inventory.csv`](data_inventory.csv).
 
 ## Scope and audit limits
 
@@ -89,4 +89,4 @@
 3. Review the leave-SOP metadata/condition and active-after-leave step-boundary interpretations before BPMN freeze. The current drafts preserve the source gap rather than invent an outcome.
 4. The PI selected Permohonan Izin Cuti Akademik and Permohonan Izin Aktif Kuliah Setelah Cuti on 2026-11-16. The latter corresponds to the available source titled “Permohonan Izin Aktif Setelah Cuti”; confirm the official title/ID during source approval. See `docs/decision_log.md`. The cuti completeness wording and active-after-cuti step boundary remain for PI review.
 
-**Gate:** Pilot selection and the text-led source hierarchy are approved. This audit does not resolve semantic conflicts, approve BPMNs, or authorize graph ingestion. The BPMNs are drafts pending PI review; visual flowcharts are not a prerequisite.
+**Gate:** Pilot selection and the text-led source hierarchy are approved. This audit does not resolve semantic conflicts, approve BPMNs, or authorize graph ingestion. The PI subsequently froze both BPMN v2 models on 2026-11-23. See the [decision log](decision_log.md).

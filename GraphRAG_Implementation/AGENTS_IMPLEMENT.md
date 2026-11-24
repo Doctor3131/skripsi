@@ -271,15 +271,11 @@ At the end of every milestone, provide:
 
 Do not mark a milestone completed unless its acceptance criteria and verification requirements are satisfied.
 
-## First Execution
+## Melanjutkan pekerjaan
 
-M0 environment setup is complete. Schema v0.1 was approved by the researcher on 2026-11-16. Continue from `docs/implementation_task_tracker.md`; source-grounded pilot validation and ingestion remain pending approved BPMN inputs.
+Mulai dari [tracker engineering](docs/implementation_task_tracker.md) untuk status dan evidence, lalu baca [decision log](docs/decision_log.md) untuk cakupan izin PI. Penomoran historis engineering M0/M1/M2/M3/M4 sepadan dengan M0/M3 parsing/M3 ingest/M4/M5 pada checklist riset.
 
-You may also scaffold M1 using synthetic BPMN examples, but do not ingest or infer real SOP data that has not been provided.
-
-Prioritize a reproducible, testable environment over additional features.
-
-The researcher should be able to run the same commands and independently reproduce your results.
+Untuk perubahan pipeline, baca [kontrak Text-to-Cypher](docs/text_to_cypher_contract.md). Untuk pengujian, baca [rencana pilot](docs/pilot_test_plan.md) dan [laporan pilot](docs/pilot_evaluation_report.md). Catat hasil teknis sebagai `PENDING_REVIEW` sampai ditinjau PI.
 
 ## Propose codebase architecture
 skripsi-vault/              # Workspace root

@@ -86,6 +86,51 @@ class PipelineError(RuntimeError):
         self.trace: dict[str, object] | None = None
 
 
+_SCHEMA_TOKEN = re.compile(r"[({\[})\],:]|[A-Za-z_][A-Za-z_0-9]*|\S")
+_PATTERN_MAP_HEADER = re.compile(
+    r"(?:\(\s*(?:(?!DISTINCT\b)[A-Za-z_]\w*\s*|(?=:|$))(?::\s*[A-Za-z_]\w*\s*)*"
+    r"|[-<]-?\[\s*(?:[A-Za-z_]\w*)?\s*(?::\s*[A-Za-z_]\w*\s*)?)$",
+    flags=re.IGNORECASE,
+)
+
+
+def _schema_identifiers(query: str) -> tuple[set[str], set[str]]:
+    """Pisahkan label, properti pola, serta kunci map keluaran."""
+    graph_types: set[str] = set()
+    properties = set(re.findall(r"(?<!\.)\.\s*([A-Za-z_][A-Za-z_0-9]*)", query))
+    frames: list[tuple[str, bool]] = []
+    tokens = list(_SCHEMA_TOKEN.finditer(query))
+    for index, match in enumerate(tokens):
+        token = match.group()
+        if token in "([{":
+            header = _PATTERN_MAP_HEADER.search(query[: match.start()]) if token == "{" else None
+            function_map = header and re.search(r"[A-Za-z_]\w*\s*$", query[: header.start()])
+            pattern_map = bool(header) and not (
+                function_map
+                and function_map.group().strip().upper() in CypherSafetyValidator.ALLOWED_FUNCTIONS
+            )
+            frames.append((token, pattern_map))
+        elif token in ")]}":
+            if frames:
+                frames.pop()
+        elif token == ":" and index and index + 1 < len(tokens):
+            previous = tokens[index - 1].group()
+            following = tokens[index + 1].group()
+            map_key = (
+                frames
+                and frames[-1][0] == "{"
+                and index >= 2
+                and tokens[index - 2].group() in {"{", ","}
+                and _IDENTIFIER.fullmatch(previous)
+            )
+            if map_key:
+                if frames[-1][1]:
+                    properties.add(previous)
+            elif _IDENTIFIER.fullmatch(following):
+                graph_types.add(following)
+    return graph_types, properties
+
+
 @dataclass(frozen=True)
 class QuestionRequest:
     question: str
@@ -115,7 +160,11 @@ class PipelineTrace:
         }
     )
     generated_cypher: str | None = None
+    validated_parameters: dict[str, str | int | float | bool | None] = field(default_factory=dict)
+    neo4j_row_count: int | None = None
+    evidence_rejection_reason: str | None = None
     query_validation: str = "BELUM_DIJALANKAN"
+    query_rejection_reason: str | None = None
     query_execution: str = "BELUM_DIJALANKAN"
     error_category: str | None = None
     latensi_ms: dict[str, float] = field(default_factory=dict)
@@ -164,7 +213,7 @@ class CypherSafetyValidator:
         "ELSE",
         "END",
     }
-    _ALLOWED_FUNCTIONS = {
+    ALLOWED_FUNCTIONS = {
         "COUNT",
         "COLLECT",
         "HEAD",
@@ -221,7 +270,7 @@ class CypherSafetyValidator:
         limit_match = re.search(r"\bLIMIT\s+\$maks_hasil\s*$", candidate, re.IGNORECASE)
         if not limit_match:
             raise PipelineError("QUERY_DITOLAK", "Query harus berakhir dengan LIMIT $maks_hasil.")
-        labels_and_types = set(re.findall(r":\s*([A-Za-z_][A-Za-z0-9_]*)", candidate))
+        labels_and_types, property_names = _schema_identifiers(candidate)
         unknown_schema_items = labels_and_types - SCHEMA_LABELS - SCHEMA_RELATIONSHIPS
         if unknown_schema_items:
             raise PipelineError(
@@ -230,8 +279,6 @@ class CypherSafetyValidator:
             )
         if not (labels_and_types & SCHEMA_LABELS):
             raise PipelineError("SKEMA_TIDAK_VALID", "Query harus menyebut label node skema.")
-        property_names = set(re.findall(r"\.\s*([A-Za-z_][A-Za-z0-9_]*)", candidate))
-        property_names.update(re.findall(r"[,{]\s*([A-Za-z_][A-Za-z0-9_]*)\s*:", candidate))
         unknown_properties = property_names - SCHEMA_PROPERTIES
         if unknown_properties:
             raise PipelineError(
@@ -241,7 +288,7 @@ class CypherSafetyValidator:
         for word in _IDENTIFIER.findall(candidate):
             if word.upper() in self._ALLOWED_CLAUSE_WORDS:
                 continue
-            if word.upper() in self._ALLOWED_FUNCTIONS:
+            if word.upper() in self.ALLOWED_FUNCTIONS:
                 continue
             if word in SCHEMA_LABELS or word in SCHEMA_RELATIONSHIPS or word in SCHEMA_PROPERTIES:
                 continue
@@ -322,21 +369,23 @@ def _json_safe(value: object) -> object:
     return str(value)
 
 
-def _has_provenance(value: object) -> bool:
-    found: set[str] = set()
+def _has_provenance(
+    value: object, *, sop_id: str | None = None, model_id: str | None = None
+) -> bool:
+    if not isinstance(value, dict):
+        return False
 
-    def visit(item: object) -> None:
-        if isinstance(item, dict):
-            found.update(str(key) for key in item)
-            for child in item.values():
-                visit(child)
-        elif isinstance(item, list | tuple):
-            for child in item:
-                visit(child)
+    def populated(key: str) -> bool:
+        item = value.get(key)
+        return isinstance(item, str) and bool(item.strip())
 
-    visit(value)
-    return {"sop_id", "model_id", "source_file_id", "source_sha256"} <= found and bool(
-        found & {"bpmn_id", "source_bpmn_id", "target_bpmn_id"}
+    id_keys = ("bpmn_id", "source_bpmn_id", "target_bpmn_id", "activity_bpmn_id", "lane_bpmn_id")
+    has_id = populated("bpmn_id") if "bpmn_id" in value else any(map(populated, id_keys))
+    return (
+        all(map(populated, ("sop_id", "model_id", "source_file_id", "source_sha256")))
+        and has_id
+        and (sop_id is None or value["sop_id"] == sop_id)
+        and (model_id is None or value["model_id"] == model_id)
     )
 
 
@@ -388,7 +437,11 @@ def trace_to_dict(response: PipelineResponse) -> dict[str, object]:
         "request_id": response.trace.request_id,
         "prompt_versions": response.trace.prompt_versions,
         "generated_cypher": response.trace.generated_cypher,
+        "validated_parameters": response.trace.validated_parameters,
+        "neo4j_row_count": response.trace.neo4j_row_count,
+        "evidence_rejection_reason": response.trace.evidence_rejection_reason,
         "query_validation": response.trace.query_validation,
+        "query_rejection_reason": response.trace.query_rejection_reason,
         "query_execution": response.trace.query_execution,
         "error_category": response.trace.error_category,
         "latensi_ms": response.trace.latensi_ms,

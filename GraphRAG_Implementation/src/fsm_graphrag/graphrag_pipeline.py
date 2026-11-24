@@ -5,11 +5,13 @@ from __future__ import annotations
 import hashlib
 import json
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
 from neo4j import GraphDatabase, Query, RoutingControl
 from neo4j.exceptions import CypherSyntaxError
+from neo4j_graphrag.exceptions import LLMGenerationError
 from neo4j_graphrag.generation import GraphRAG
 from neo4j_graphrag.generation.prompts import RagTemplate, Text2CypherTemplate
 from neo4j_graphrag.generation.types import RagResultModel
@@ -34,6 +36,8 @@ from fsm_graphrag.text_to_cypher import (
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+TEXT_TO_CYPHER_PROMPT_VERSION = "v3"
+TEXT_TO_CYPHER_PROMPT = f"neo4j_text_to_cypher_{TEXT_TO_CYPHER_PROMPT_VERSION}.md"
 _FALLBACK = json.dumps(
     {
         "answer": "Informasi belum cukup pada evidence SOP yang tersedia.",
@@ -56,10 +60,21 @@ class TracedOpenAILLM(OpenAILLM):
         started = time.perf_counter()
         try:
             result = super().invoke(*args, **kwargs)
-        except Exception:
+        except LLMGenerationError as exc:
+            cause = exc.__cause__ or exc.__context__
+            if isinstance(cause, self.openai.APITimeoutError):
+                category = "LLM_TIMEOUT"
+            elif isinstance(cause, self.openai.APIConnectionError):
+                category = "LLM_CONNECTION_ERROR"
+            else:
+                category = "LLM_PROVIDER_ERROR"
+            if self.stage == "text_to_cypher":
+                self.trace.query_execution = "TIDAK_DIJALANKAN"
+            raise PipelineError(
+                category, f"Panggilan model gagal pada tahap {self.stage}."
+            ) from exc
+        finally:
             self.trace.latensi_ms[self.stage] = round((time.perf_counter() - started) * 1000, 3)
-            raise
-        self.trace.latensi_ms[self.stage] = round((time.perf_counter() - started) * 1000, 3)
         if result.usage is not None:
             self.trace.token_usage[f"{self.stage}_input"] = result.usage.request_tokens
             self.trace.token_usage[f"{self.stage}_output"] = result.usage.response_tokens
@@ -150,13 +165,20 @@ class GuardedText2CypherRetriever(Text2CypherRetriever):
                 self.trace.query_execution = "TIDAK_DIJALANKAN"
                 return RawSearchResult(records=[], metadata={"cypher": ""})
 
-            safe = self.validator.validate(
-                query,
-                query_parameters,
-                sop_id=sop_id,
-                model_id=model_id,
-            )
+            try:
+                safe = self.validator.validate(
+                    query,
+                    query_parameters,
+                    sop_id=sop_id,
+                    model_id=model_id,
+                )
+            except PipelineError as exc:
+                self.trace.query_validation = "DITOLAK_ALLOWLIST_ATAU_PARAMETER"
+                self.trace.query_rejection_reason = str(exc)
+                self.trace.query_execution = "TIDAK_DIJALANKAN"
+                raise
             self.trace.query_validation = "LOLOS_ALLOWLIST_DAN_PARAMETER"
+            self.trace.validated_parameters = safe.parameters
             retrieval_started = time.perf_counter()
             explain = Query(
                 f"EXPLAIN {safe.query}",
@@ -181,10 +203,17 @@ class GuardedText2CypherRetriever(Text2CypherRetriever):
                 database_=self.neo4j_database,
                 routing_=RoutingControl.READ,
             )
-            self.trace.query_execution = "BERHASIL"
             self.trace.latensi_ms["retrieval"] = round(
                 (time.perf_counter() - retrieval_started) * 1000, 3
             )
+            self.trace.neo4j_row_count = len(records)
+            self.trace.query_execution = "BERHASIL"
+            for record in records:
+                if not _has_provenance(record.data(), sop_id=sop_id, model_id=model_id):
+                    raise PipelineError(
+                        "EVIDENCE_PROVENANCE_INCOMPLETE",
+                        "Record memiliki provenance tidak lengkap atau cakupan berbeda.",
+                    )
             return RawSearchResult(
                 records=records[:MAX_RESULTS],
                 metadata={"cypher": safe.query},
@@ -267,16 +296,15 @@ class GraphRAGService:
             raise PipelineError("MODEL_TIDAK_DIKENAL", "model_id tidak cocok dengan SOP pilot.")
 
         trace = PipelineTrace(request_id=request_id)
+        trace.prompt_versions["text_to_cypher"] = TEXT_TO_CYPHER_PROMPT_VERSION
         try:
             cypher_llm = self._llm(stage="text_to_cypher", trace=trace)
             answer_llm = self._llm(stage="jawaban", trace=trace)
             retriever = GuardedText2CypherRetriever(
                 driver=self.driver,
                 llm=cypher_llm,
-                schema=_graph_schema(),
-                custom_prompt=(self.prompt_dir / "neo4j_text_to_cypher_v1.md").read_text(
-                    encoding="utf-8"
-                ),
+                schema=_graph_schema(request.sop_id),
+                custom_prompt=(self.prompt_dir / TEXT_TO_CYPHER_PROMPT).read_text(encoding="utf-8"),
                 examples=self.examples,
                 database=self.settings.neo4j_database,
                 timeout_seconds=self.settings.neo4j_query_timeout_seconds,
@@ -297,7 +325,10 @@ class GraphRAGService:
             )
             scoped_question = request.question.strip()
             if request.sop_id:
-                scoped_question = f"Cakupan sop_id={request.sop_id}. {scoped_question}"
+                scope = f"sop_id={request.sop_id}"
+                if request.model_id:
+                    scope += f", model_id={request.model_id}"
+                scoped_question = f"Cakupan {scope}. {scoped_question}"
             result: RagResultModel = rag.search(
                 query_text=scoped_question,
                 retriever_config={"sop_id": request.sop_id, "model_id": request.model_id},
@@ -307,7 +338,7 @@ class GraphRAGService:
             raw_items = result.retriever_result.items if result.retriever_result else []
             evidence = tuple(_item_to_evidence(item) for item in raw_items)
             trace.retrieved_evidence_ids = [item.evidence_id for item in evidence]
-            if not evidence:
+            if trace.neo4j_row_count == 0:
                 trace.query_execution = "BERHASIL_TANPA_EVIDENCE"
                 trace.error_category = "ABSTAIN_EMPTY_EVIDENCE"
             answer_data = _parse_answer(result.answer)
@@ -330,10 +361,13 @@ class GraphRAGService:
                 raise PipelineError(
                     "EVIDENCE_PROVENANCE_INCOMPLETE", "Evidence retrieval tidak lengkap provenance."
                 )
+            if abstain and evidence:
+                trace.error_category = "ABSTAIN_INSUFFICIENT_CONTEXT"
             return PipelineResponse(answer_text, evidence, abstain, trace)
         except PipelineError as exc:
             trace.error_category = exc.category
             if exc.category == "EVIDENCE_PROVENANCE_INCOMPLETE":
+                trace.evidence_rejection_reason = str(exc)
                 return PipelineResponse(
                     "Evidence graph tidak memiliki provenance sumber yang lengkap.",
                     (),
@@ -398,14 +432,35 @@ def _parse_answer(content: str) -> dict[str, Any]:
     return response
 
 
-def _graph_schema() -> str:
+def _graph_schema(sop_id: str | None = None) -> str:
+    """Bangun konteks anchor dari BPMN v2 yang dipakai untuk pilot."""
     from fsm_graphrag.text_to_cypher import SCHEMA_LABELS, SCHEMA_PROPERTIES, SCHEMA_RELATIONSHIPS
 
-    labels = ", ".join(sorted(SCHEMA_LABELS))
-    properties = ", ".join(sorted(SCHEMA_PROPERTIES))
-    relationships = ", ".join(sorted(SCHEMA_RELATIONSHIPS))
-    return (
-        f"Node labels: {labels}.\n"
-        f"Node and relationship properties: {properties}.\n"
-        f"Relationship types: {relationships}."
+    inventories = []
+    for pilot_sop, suffix in (
+        ("FSM-SOP-CUTI-AKADEMIK", "a"),
+        ("FSM-SOP-AKTIF-SETELAH-CUTI", "b"),
+    ):
+        if sop_id is not None and sop_id != pilot_sop:
+            continue
+        path = PROJECT_ROOT.parent / "data" / "bpmn" / f"pilot_sop_{suffix}.bpmn"
+        root = ET.parse(path).getroot()
+        entries = [
+            {"id": item.attrib["id"], "jenis": item.tag.split("}")[-1], "nama": item.attrib["name"]}
+            for item in root.iter()
+            if item.tag.startswith("{http://www.omg.org/spec/BPMN/20100524/MODEL}")
+            and item.get("id")
+            and item.get("name")
+        ]
+        inventories.append(
+            {"sop": pilot_sop, "model": APPROVED_MODELS[pilot_sop], "elemen": entries}
+        )
+    return "\n".join(
+        (
+            "Label: " + ", ".join(sorted(SCHEMA_LABELS)),
+            "Properti: " + ", ".join(sorted(SCHEMA_PROPERTIES)),
+            "Relasi: " + ", ".join(sorted(SCHEMA_RELATIONSHIPS)),
+            "Fungsi yang diizinkan: " + ", ".join(sorted(CypherSafetyValidator.ALLOWED_FUNCTIONS)),
+            "Inventaris BPMN: " + json.dumps(inventories, ensure_ascii=False),
+        )
     )

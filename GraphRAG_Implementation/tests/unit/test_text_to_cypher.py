@@ -63,3 +63,36 @@ def test_validator_rejects_complex_or_unused_parameters() -> None:
                 "other": "y",
             },
         )
+
+
+def test_validator_accepts_map_projection_and_nested_label_predicate() -> None:
+    query = (
+        "MATCH (n:Activity) RETURN COLLECT(DISTINCT "
+        "{node_key: n.bpmn_id, jenis: LABELS(n), relevan: (n:Activity)}) LIMIT $maks_hasil"
+    )
+    assert CypherSafetyValidator().validate(query, {}).query == query
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "MATCH (n:Activity {unknown: $value}) RETURN n LIMIT $maks_hasil",
+        "MATCH (n:Activity)-[:FLOWS_TO]->({unknown: $value}) RETURN n LIMIT $maks_hasil",
+        "MATCH (n:Activity)-[r:FLOWS_TO {unknown: $value}]->(x) RETURN x LIMIT $maks_hasil",
+        "MATCH (n:Activity)-[:UNKNOWN]->(x) RETURN x LIMIT $maks_hasil",
+        "MATCH (n:Activity) RETURN {label: (n:UnknownLabel)} LIMIT $maks_hasil",
+        "MATCH (n:Activity) RETURN {value: n.unknown} LIMIT $maks_hasil",
+    ],
+)
+def test_validator_checks_graph_schema_in_and_around_maps(query: str) -> None:
+    with pytest.raises(PipelineError) as exc:
+        CypherSafetyValidator().validate(query, {"value": 1})
+    assert exc.value.category == "SKEMA_TIDAK_VALID"
+
+
+def test_validator_distinguishes_slice_operator_from_property_access() -> None:
+    query = (
+        "MATCH p=(n:Activity)-[:FLOWS_TO*1..8]->(b:Activity) "
+        "RETURN NODES(p)[1..LENGTH(p)] AS langkah LIMIT $maks_hasil"
+    )
+    assert CypherSafetyValidator().validate(query, {}).query == query
