@@ -36,3 +36,7 @@ Status `PENDING_REVIEW`. Gunakan aturan per cakupan dan pisahkan sintaks dari se
 | Kesesuaian graph | Elemen, relasi, dan jalur hasil ingest yang setara terhadap BPMN dibagi jumlah masing-masing jenis dalam daftar acuan. Ukur provenance pada elemen yang diwajibkan. | ID SOP/model, ID BPMN, query traversal, hash sumber, output ingest. |
 
 Simpan temuan per SOP dengan kolom cek, ID SOP, ID BPMN, lokasi sumber, hasil, alasan, dan reviewer. Keluarkan `N/A` dari penyebut hanya dengan alasan tertulis. Tampilkan jumlah item ambigu bersama skor agar ketidakpastian terlihat. Terima pemodelan ekuivalen setelah PI meninjau kondisi, urutan, dan outcome. Laporkan reachability sebagai pemeriksaan jalur struktural dan simpan klaim perilaku eksekusi untuk pemeriksaan yang sesuai.
+
+## Koleksi tambahan
+
+Lihat [kartu SOP dan BPMN](reading_cards_process_additions.md) untuk perbandingan vector RAG dan GraphRAG pada **generasi BPMN**, serta [kartu retrieval tambahan](reading_cards_retrieval_additions.md) untuk evaluasi retrieval vektor pada dokumentasi teknis. Path PDF GraphRAG v2 yang baru tercatat di matriks; checksum identik dengan PDF sebelumnya.

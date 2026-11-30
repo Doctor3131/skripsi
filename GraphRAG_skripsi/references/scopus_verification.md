@@ -7,10 +7,23 @@ Pemeriksaan publik pada 2026-11-24. Pencarian memakai DOI dan judul persis untuk
 | P-BPMN-LPG | 10.62036/ISD.2022.17 | NOT_VERIFIED | [Record prosiding AIS](https://aisel.aisnet.org/isd2014/proceedings2022/knowledge/2/) mengonfirmasi bibliografi. Record indeks artikel belum ditemukan. |
 | P-BPLLM | 10.1007/s10844-024-00898-1 | VENUE_ONLY | [Springer, Journal information](https://link.springer.com/journal/10844#journal-information) mencantumkan Scopus. |
 | P-T2C | 10.3390/fi16120438 | VENUE_ONLY | [MDPI, Indexing & Archiving](https://www.mdpi.com/journal/futureInternet/indexing) mencantumkan Scopus. [Repositori Regensburg](https://epub.uni-regensburg.de/59695/) mengonfirmasi identitas artikel. |
-| P-GRAPHRAG-V1 | arXiv:2404.16130v1 | NOT_VERIFIED | [arXiv v1](https://arxiv.org/abs/2404.16130v1), metadata preprint pertama. |
 | P-GRAPHRAG | arXiv:2404.16130v2 | NOT_VERIFIED | [arXiv v2](https://arxiv.org/abs/2404.16130v2), cocok dengan tanggal revisi dan penulis di PDF lokal. |
 | P-BPMN-QUALITY | 10.1007/s10270-024-01171-3 | VENUE_ONLY | [Springer, Journal information](https://link.springer.com/journal/10270#journal-information) mencantumkan Scopus. |
 
 Tindak lanjut melalui akses Scopus institusi: cari DOI atau judul persis, cocokkan DOI, penulis, dan tahun dengan record publikasi, lalu catat tanggal, URL dokumen/EID dan ekspor metadata yang diizinkan. Ketiadaan hasil pencarian publik tetap berstatus `NOT_VERIFIED` atau `VENUE_ONLY` sesuai bukti.
 
 Ketiga buku berstatus `N/A_BOOK`. Identitas penerbit dan ISBN tiap edisi tercatat di [matriks literatur](literature_matrix.csv).
+
+## Pemeriksaan PDF tambahan · 2026-11-24
+
+DOI dan tipe publikasi diperiksa dari halaman judul serta footer PDF IEEE. [Bibliometrics IEEE Access](https://ieeeaccess.ieee.org/about/bibliometrics/) mencantumkan Scopus pada level jurnal. DOI, record penerbit, dan bukti level jurnal belum memberikan EID yang cocok pada level artikel. Kedua DOI iSemantic mengidentifikasi paper prosiding tahun 2026; cakupan edisi dan record masing-masing masih perlu diperiksa.
+
+| ID | DOI | Status |
+|---|---|---|
+| P-PROCEDURAL-BPMN | 10.1109/ACCESS.2025.3611811 | VENUE_ONLY |
+| P-SOP-GENERATION | 10.1109/ACCESS.2026.3660770 | VENUE_ONLY |
+| P-T2C-COMPLEX | 10.1109/ACCESS.2025.3567759 | VENUE_ONLY |
+| P-T2C-DOMAIN | 10.1109/ACCESS.2026.3712468 | VENUE_ONLY |
+| P-RAG-TECHDOC | 10.1109/ACCESS.2026.3668910 | VENUE_ONLY |
+| P-SEMANTIC-GRAG | 10.1109/ISEMANTIC71495.2026.11742632 | NOT_VERIFIED |
+| P-SEMANTIC-IR | 10.1109/ISEMANTIC71495.2026.11742798 | NOT_VERIFIED |

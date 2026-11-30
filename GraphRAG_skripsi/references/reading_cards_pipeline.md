@@ -22,3 +22,7 @@ Status pembacaan `READ`, menunggu review PI. Nomor halaman mengacu ke PDF lokal 
 - **Metrik dan hasil.** Execution accuracy menilai hasil yang benar, sehingga variasi query ekuivalen dapat diterima. Tabel 5 melaporkan 61,0% pada zero-shot dan 92,8% pada few-shot. Error sintaks turun dari 48 ke 0, error semantik yang dicatat turun dari 20 ke 0. Studi juga memeriksa jawaban teks karena hasil kosong dapat menjawab pertanyaan tipe ya/tidak. Lihat §6.3–6.4.
 - **Batas dan implikasi FSM.** §7 membahas kerahasiaan data dan hak akses akun. CLEVR mengukur konteks berbeda dari SOP Indonesia. Untuk FSM, pisahkan penolakan validator, kesalahan Neo4j, kesalahan memilih SOP/anchor, kecocokan evidence, dan kesalahan jawaban. Perbandingan hasil query lebih informatif daripada kesamaan string Cypher. Jika contoh digunakan, pisahkan dari test set.
 - **Pertanyaan PI.** (1) Apakah setiap soal final perlu gold query atau cukup gold evidence dan acuan jawaban? (2) Apakah koreksi query akan dievaluasi sebagai konfigurasi terpisah dengan anggaran percobaan dan latensi yang dicatat?
+
+## Koleksi tambahan
+
+Untuk pemodelan prosedur menjadi BPMN dan studi RAG pada korpus SOP, lihat [kartu SOP dan BPMN](reading_cards_process_additions.md). Untuk generasi Cypher pada graph kompleks dan dokumentasi teknis berbasis RAG, lihat [kartu retrieval tambahan](reading_cards_retrieval_additions.md). Path PDF BPLLM yang baru tercatat di matriks; checksum identik dengan PDF sebelumnya.

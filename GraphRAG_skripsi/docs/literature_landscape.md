@@ -1,6 +1,6 @@
 # Peta literatur M1
 
-Status `PENDING_REVIEW` · 2026-11-24. Peta ini mencakup lima studi yang dibaca, satu versi preprint terdahulu, dan tiga buku referensi yang diinventarisasi. Lihat [matriks](../references/literature_matrix.csv) dan [status indeks](../references/scopus_verification.md).
+Status `PENDING_REVIEW` · 2026-11-24. Peta ini mencakup lima studi awal yang dibaca dan tiga buku referensi yang diinventarisasi. Lihat [matriks](../references/literature_matrix.csv) dan [status indeks](../references/scopus_verification.md).
 
 | Pertanyaan desain | Bukti primer | Implikasi dan batas untuk FSM |
 |---|---|---|
