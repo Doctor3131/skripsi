@@ -1,65 +1,12 @@
 # Thesis-Writing Directory Architecture
 
-`GraphRAG_skripsi/` is the workspace for preparing, reviewing, and storing
-thesis-writing artifacts. The workflow instructions and writing checklist are
-in `AGENTS_SKRIPSI.md`. Shared research data remains in `../data/`; this folder
-should contain only writing materials and verified evidence selected for use.
+`GraphRAG_skripsi/` is the workspace for preparing, reviewing, and storing thesis-writing artifacts. The directory overview and workflow are in [`README.md`](README.md), and the writing index/rules are in [`AGENTS_SKRIPSI.md`](AGENTS_SKRIPSI.md).
 
-## Directory tree
+## Workspace Boundaries
 
-```text
-GraphRAG_skripsi/
-├── AGENTS_SKRIPSI.md  # Writing workflow, gates, and review checklist
-├── ARCHITECTURE.md    # This directory guide
-├── README.md          # Writing workspace overview and handoff flow
-├── docs/              # Modular guides indexed by AGENTS_SKRIPSI.md
-│   ├── 00_operasional_dan_fondasi_data.md
-│   ├── 01_bab_i_pendahuluan.md
-│   ├── 02_bab_ii_tinjauan_pustaka.md
-│   ├── 03_bab_iii_metodologi.md
-│   ├── 04_bab_iv_hasil_pembahasan.md
-│   ├── 05_bab_v_penutup.md
-│   ├── 06_bagian_awal_pustaka_lampiran.md
-│   ├── 07_quality_gates.md
-│   ├── 08_protokol_agentic_review.md
-│   └── 09_template_tugas_dashboard.md
-├── approved/          # Researcher-reviewed thesis text, organized by chapter
-│   ├── bab-i/
-│   ├── bab-ii/
-│   ├── bab-iii/
-│   ├── bab-iv/
-│   └── bab-v/
-├── decisions/         # Writing-related decisions and approved changes
-├── drafts/            # Active drafts, separated by chapter
-│   ├── bab-i/
-│   ├── bab-ii/
-│   ├── bab-iii/
-│   ├── bab-iv/
-│   └── bab-v/
-├── evidence/          # Verified evidence pointers/material approved for writing
-├── figures/           # Figures prepared or approved for thesis use
-├── references/        # Curated bibliography and literature-writing materials
-└── results/           # Verified result summaries for writing
-
-../data/               # Shared source and research data, not duplicated here
-├── raw/               # Original SOP/source documents
-├── bpmn/              # BPMN models
-├── processed/         # Derived artifacts
-├── evaluation/        # Evaluation questions and related material
-└── references/        # Shared reference source files
-    ├── books/
-    └── papers/
-```
-
-## Handoff boundaries
-
-- Engineering implementation and reproducibility records belong in
-  `../GraphRAG_Implementation/`.
-- Use `../data/` as the shared source location; do not copy or edit originals
-  inside this writing workspace.
-- Move or link only checked evidence and results into `evidence/` and
-  `results/` for drafting.
-- Keep work in `drafts/` until it has been reviewed. Store approved text in
-  `approved/` only after researcher approval.
-- Empty chapter folders are placeholders, not evidence that thesis chapters
-  have been written or approved.
+1. **Engineering vs. Writing:** Implementation code, Neo4j ingestion, Text-to-Cypher pipelines, and experiment run logs live in `../GraphRAG_Implementation/`. Only verified summaries, approved decisions, and curated writing materials belong in `GraphRAG_skripsi/`.
+2. **Shared Source Data:** Original SOPs, BPMN models, evaluation datasets, and reference PDFs live in `../data/`. Do not duplicate or edit raw sources inside `GraphRAG_skripsi/`.
+3. **Draft vs. Approved:** Keep active writing and outlines in `drafts/`. Move chapter text to `approved/` only after researcher/PI review.
+4. **Master Checklist Reference:** General thesis-writing guides (`00_`–`09_`) are archived under `docs/master_checklist/` without altering their original content; ASAG-specific examples in those files do not apply to this GraphRAG project.
+5. **Visuals & Evidence:** Record planned tables and Markdown/Mermaid diagrams in `figures/` first; link only verified evidence and results into `evidence/` and `results/` before drafting Bab IV–V.
+6. **Empty Placeholders:** `.gitkeep` files preserve empty folders and do not indicate that chapters have been written or approved.

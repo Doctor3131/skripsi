@@ -1,48 +1,36 @@
 # Direktori Skripsi GraphRAG
 
 > [!note]
-> Direktori ini menyiapkan tempat kerja proposal dan penulisan skripsi. Draf proposal Bab I–III dapat dibuat paralel dengan engineering berdasarkan sumber dan literatur terverifikasi; Bab IV–V menunggu hasil eksperimen dan review PI.
+> Direktori ini menjadi ruang kerja penyusunan proposal dan naskah skripsi **Process-Aware GraphRAG** untuk SOP FSM Undip. Draf proposal Bab I–III dapat berjalan paralel dengan engineering; Bab IV–V menunggu hasil eksperimen yang disetujui PI.
 
 ## Struktur
 
 ```text
 GraphRAG_skripsi/
-├── AGENTS_SKRIPSI.md
-├── ARCHITECTURE.md
-├── README.md
-├── docs/                   # Panduan yang dipecah per topik; terindeks di AGENTS_SKRIPSI.md
-│   ├── 00_operasional_dan_fondasi_data.md
-│   ├── 01_bab_i_pendahuluan.md
-│   ├── 02_bab_ii_tinjauan_pustaka.md
-│   ├── 03_bab_iii_metodologi.md
-│   ├── 04_bab_iv_hasil_pembahasan.md
-│   ├── 05_bab_v_penutup.md
-│   ├── 06_bagian_awal_pustaka_lampiran.md
-│   ├── 07_quality_gates.md
-│   ├── 08_protokol_agentic_review.md
-│   └── 09_template_tugas_dashboard.md
-├── drafts/                 # Draf aktif, dipisah per bab
-│   ├── bab-i/
-│   ├── bab-ii/
-│   ├── bab-iii/
-│   ├── bab-iv/
-│   └── bab-v/
-├── approved/               # Naskah/bagian yang sudah direview peneliti
-│   ├── bab-i/ ... bab-v/
-├── evidence/               # Indeks dan bukti yang boleh dipakai untuk penulisan
-├── results/                # Tabel, log, dan ringkasan hasil terverifikasi
-├── figures/                # Gambar/diagram final untuk naskah
-├── references/              # Inventaris paper/buku, verifikasi bibliografi, dan reading cards
-└── decisions/               # Keputusan penelitian dan perubahan yang disetujui
+├── AGENTS_SKRIPSI.md        # Indeks utama & panduan penulisan
+├── writing_task_tracker.md  # Tracker progres penulisan per bab, tabel, dan gambar
+├── ARCHITECTURE.md          # Batas tanggung jawab workspace penulisan vs engineering
+├── README.md                # Ringkasan struktur & alur kerja
+├── docs/                    # Dokumen riset literatur aktif
+│   ├── literature_landscape.md
+│   ├── literature_improvement_options.md
+│   ├── reading_questions.md
+│   └── master_checklist/    # Panduan umum warisan master checklist (00_–09_)
+├── templates/               # Format resmi UNDIP & 5 prompt penulisan Bab I–V
+├── drafts/                  # Outline & draf aktif per bab (bab-i/ s.d. bab-v/)
+├── approved/                # Naskah/bagian yang sudah disetujui PI/pembimbing
+├── decisions/               # Keputusan penulisan skripsi (writing_decisions.md)
+├── figures/                 # Catatan visual Markdown/Mermaid & gambar final
+├── evidence/                # Indeks dan bukti terverifikasi untuk penulisan
+├── results/                 # Tabel, log, dan ringkasan hasil terverifikasi
+└── references/              # Matriks literatur, verifikasi Scopus, dan reading cards
 ```
 
 ## Alur penggunaan
 
-1. Catat metode, keputusan, dan hasil aktual di lokasi engineering yang sesuai. Proposal Bab I–III boleh memakai rancangan sementara dengan status yang jelas.
-2. Pindahkan atau tautkan hanya artefak yang sudah diverifikasi ke `evidence/`, `results/`, `figures/`, atau `references/`.
-3. Buat draf per bab di `drafts/`; tandai klaim yang belum memiliki bukti.
-4. Setelah review peneliti, simpan versi yang disetujui di `approved/`.
+1. Periksa keputusan penulisan di [writing_decisions.md](decisions/writing_decisions.md) dan outline terkunci di [outline_proposal_bab_i_iii.md](drafts/outline_proposal_bab_i_iii.md).
+2. Siapkan artefak input dari `references/`, `figures/`, `evidence/`, atau `../GraphRAG_Implementation/docs/`.
+3. Gunakan prompt sesuai bab di [prompts_penulisan_bab.md](templates/prompts_penulisan_bab.md) dan simpan hasil di `drafts/bab-X/`.
+4. Setelah review PI/pembimbing, simpan versi yang disetujui di `approved/bab-X/`.
 
-Folder kosong dipertahankan dengan `.gitkeep`. Ikuti [panduan dan checklist penyusunan skripsi](AGENTS_SKRIPSI.md) untuk gate, format handoff, dan kriteria selesai. Sumber data bersama berada di `../data/`; catatan engineering tetap berada di `../GraphRAG_Implementation/`.
-
-Status engineering dan bukti BPMN v2 beku ada di [tracker proyek](../GraphRAG_Implementation/docs/implementation_task_tracker.md). [Laporan pilot](../GraphRAG_Implementation/docs/pilot_evaluation_report.md) berstatus `PENDING_REVIEW` dan tersedia untuk menelusuri rancangan evaluasi Bab III.
+Folder kosong dipertahankan dengan `.gitkeep`. Sumber data bersama berada di `../data/`; catatan engineering berada di `../GraphRAG_Implementation/`.

@@ -1,5 +1,8 @@
 # Rancangan pengembangan GraphRAG untuk SOP FSM
 
+> [!note] Pembaruan fokus penelitian (2026-11-30)
+> Pada keputusan penulisan terbaru di [writing_decisions.md](../decisions/writing_decisions.md), eksperimen pembanding langsung terhadap *Vector RAG* tidak dijalankan. Penelitian berfokus pada perancangan, implementasi, dan evaluasi kapabilitas *Process-Aware GraphRAG* untuk menangani 4 kasus keterbatasan *Vector RAG* prosedural dari literatur. Ekstraksi literatur, desain pipeline GraphRAG, serta protokol evaluasi berlapis pada dokumen ini tetap menjadi rujukan.
+
 Status `PENDING_REVIEW` · Ekstraksi literatur M1 dan usulan untuk M5–M6. Sintesis membaca bagian yang relevan dari 12 paper dan tiga buku dalam `data/references/`. Rujukan di bawah memakai bagian atau halaman cetak sumber.
 
 ## Titik berangkat
