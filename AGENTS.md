@@ -54,7 +54,7 @@ tags:
 Workspace ini memiliki dua area kerja dengan workflow masing-masing, serta satu direktori data di root vault:
 
 - **Application engineering:** [`GraphRAG_Implementation/`](GraphRAG_Implementation/), dengan instruksi khusus di [`AGENTS_IMPLEMENT.md`](GraphRAG_Implementation/AGENTS_IMPLEMENT.md), status milestone di [`docs/implementation_task_tracker.md`](GraphRAG_Implementation/docs/implementation_task_tracker.md), dan keputusan di [`docs/decision_log.md`](GraphRAG_Implementation/docs/decision_log.md). Jalankan setup Python dan Docker dari folder ini.
-- **Thesis writing:** [`GraphRAG_skripsi/`](GraphRAG_skripsi/), mengikuti [instruksi dan checklist penulisan](GraphRAG_skripsi/AGENTS_SKRIPSI.md). Proposal Bab I–III dapat berjalan paralel dengan engineering; Bab IV–V menunggu hasil dan evidence yang disetujui.
+- **Thesis writing:** [`GraphRAG_skripsi/`](GraphRAG_skripsi/), mengikuti [instruksi dan checklist penulisan](GraphRAG_skripsi/AGENTS_SKRIPSI.md), tracker penulisan di [`writing_task_tracker.md`](GraphRAG_skripsi/writing_task_tracker.md), dan keputusan penulisan di [`decisions/writing_decisions.md`](GraphRAG_skripsi/decisions/writing_decisions.md). Proposal Bab I–III dapat berjalan paralel dengan engineering; Bab IV–V menunggu hasil dan evidence yang disetujui.
 - **Research data:** [`data/`](data/) berada di root vault agar menjadi sumber bersama bagi engineering dan penulisan. Struktur data: `raw/`, `flowchart/`, `bpmn/`, `processed/`, `evaluation/`, `references/books/`, `references/papers/`, `diagram/`.
 
 Checklist ini adalah koordinator riset: engineering menghasilkan artefak dan evidence; checklist penulisan mengatur alur penyusunan naskah. Jangan mencampur setup aplikasi dengan draft skripsi.
@@ -93,7 +93,7 @@ Task IDs selesai: `M0-01` audit awal; `M0-02` struktur repo/data; `M0-03` Python
 
 **Alur:** daftar kandidat → verifikasi metadata dan indeks → baca full text → ekstrak pertanyaan/metode/hasil/batasan → bandingkan → review PI.
 
-**Status 2026-11-24:** `M1-01–M1-10` berstatus `PENDING_REVIEW`. Lima studi dibaca dan tiga buku diinventarisasi. Pemeriksaan publik menemukan tiga bukti level jurnal. Verifikasi level artikel melalui akses Scopus institusi masih terbuka. Gunakan [peta literatur](GraphRAG_skripsi/docs/literature_landscape.md) untuk meninjau bukti, metode dan rubrik, lalu jawab [pertanyaan PI](GraphRAG_skripsi/docs/reading_questions.md).
+**Status 2026-12-01:** `M1-01–M1-10` berstatus `PENDING_REVIEW`. Dua belas studi dan tiga buku telah diinventarisasi pada [literature_matrix.csv](GraphRAG_skripsi/references/literature_matrix.csv). Atas keputusan PI (2026-11-30), naskah skripsi hanya menggunakan **8 studi berstatus `VENUE_ONLY`** (jurnal terindeks Scopus) dan **3 buku referensi (`N/A_BOOK`)**, sedangkan 4 studi berstatus `NOT_VERIFIED` serta OMG (2014) dikecualikan dari naskah; lihat [writing_decisions.md](GraphRAG_skripsi/decisions/writing_decisions.md) dan [scopus_verification.md](GraphRAG_skripsi/references/scopus_verification.md). Verifikasi level artikel (EID) melalui akses Scopus institusi masih terbuka.
 
 ## Checklist tindakan
 
@@ -229,7 +229,7 @@ Text-to-Cypher adalah graph-based retrieval, bukan sinonim untuk semua varian Gr
 - [ ] `M5-07` **Hitung ringkasan metrik dengan script.** **Lakukan:** pisahkan per kategori dan per SOP; jangan hanya rata-rata keseluruhan. **Bukti:** metric CSV + script. **Done:** PI dapat merekalkulasi dari raw logs.
 - [ ] `M5-08` **Error taxonomy.** **Lakukan:** tandai BPMN error, graph ingestion error, entity mismatch, invalid Cypher, valid-but-wrong Cypher, missing evidence, hallucinated generation, valid abstention. **Bukti:** error report dan contoh konkret.
 - [ ] `M5-09` **Uji robustness ringkas.** **Lakukan:** parafrase, sinonim, pertanyaan out-of-scope, branch-specific questions; document failure. **Bukti:** robustness table. **Done:** bukan hanya happy path.
-- [ ] `M5-10` **Rancang baseline (belum harus dieksekusi).** **Lakukan:** conventional RAG yang mendapat informasi setara dari BPMN sumber yang sama; tentukan fairness model, prompt, evaluasi. **Bukti:** baseline protocol. **Approval:** PI sebelum komparasi.
+- [x] `M5-10` **Rancang baseline (N/A — dikeluarkan dari lingkup).** Atas keputusan PI (2026-11-30) di [`GraphRAG_skripsi/decisions/writing_decisions.md`](GraphRAG_skripsi/decisions/writing_decisions.md), eksperimen pembanding langsung terhadap *conventional/Vector RAG* tidak dijalankan; penelitian berfokus pada evaluasi berlapis (6 lapisan) kapabilitas *Process-Aware GraphRAG* dalam menangani 4 kelas kasus keterbatasan *Vector RAG* prosedural dari literatur.
 - [ ] `M5-11` **Buat laporan feasibility.** **Lakukan:** apa yang benar-benar berfungsi, kelas pertanyaan yang gagal, biaya, kompleksitas, risiko, kandidat iterasi. **Bukti:** `results/m5/feasibility_report.md`. **Done:** tanpa klaim generalisasi untuk 7 SOP dari 2 SOP pilot.
 
 > [!question] Pertanyaan review PI — M5

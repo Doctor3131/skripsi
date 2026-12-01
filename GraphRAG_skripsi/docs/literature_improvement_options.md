@@ -1,7 +1,7 @@
 # Rancangan pengembangan GraphRAG untuk SOP FSM
 
-> [!note] Pembaruan fokus penelitian (2026-11-30)
-> Pada keputusan penulisan terbaru di [writing_decisions.md](../decisions/writing_decisions.md), eksperimen pembanding langsung terhadap *Vector RAG* tidak dijalankan. Penelitian berfokus pada perancangan, implementasi, dan evaluasi kapabilitas *Process-Aware GraphRAG* untuk menangani 4 kasus keterbatasan *Vector RAG* prosedural dari literatur. Ekstraksi literatur, desain pipeline GraphRAG, serta protokol evaluasi berlapis pada dokumen ini tetap menjadi rujukan.
+> [!note] Status arsip ekstraksi M1 & pembaruan keputusan (2026-12-01)
+> Pada keputusan penulisan terbaru di [writing_decisions.md](../decisions/writing_decisions.md), eksperimen pembanding langsung terhadap *Vector RAG* tidak dijalankan dan 4 *paper* berstatus `NOT_VERIFIED` (`Uifălean`, `Edge`, `Achmad`, `Sumardiyono`) dikeluarkan dari naskah. Dokumen ini dipertahankan sebagai arsip ekstraksi awal M1; acuan rencana evaluasi aktif terbaru berada di [integrated_graphrag_plan.md](../../GraphRAG_Implementation/docs/integrated_graphrag_plan.md).
 
 Status `PENDING_REVIEW` · Ekstraksi literatur M1 dan usulan untuk M5–M6. Sintesis membaca bagian yang relevan dari 12 paper dan tiga buku dalam `data/references/`. Rujukan di bawah memakai bagian atau halaman cetak sumber.
 

@@ -14,23 +14,20 @@ Uji apakah Cypher yang dihasilkan dapat mengambil bukti yang relevan dari dua BP
 
 ## Metrik dan rubrik
 
-| Lapisan | Pengukuran |
+| Lapisan | Pengukuran (selaras Bab II `Persamaan 2.1–2.8`) |
 |---|---|
-| Graph | Laporkan jumlah node, relasi, jalur dan kondisi yang cocok dengan proyeksi BPMN, masing-masing terhadap total yang diharapkan pada laporan ingest. |
-| Cypher | Laporkan jumlah query yang lulus validasi aplikasi, lulus `EXPLAIN`, dan berhasil dieksekusi, masing-masing terhadap jumlah kasus yang dicoba. Catat tahap terakhir untuk kegagalan. Nilai relevansi logika query terhadap maksud pertanyaan. |
-| Retrieval | Pada setiap kasus yang dapat dijawab, cocokkan ID BPMN unik dalam evidence dengan ID acuan. Precision adalah jumlah ID cocok dibagi jumlah ID yang dikembalikan. Recall adalah jumlah ID cocok dibagi jumlah ID acuan. Laporkan precision kosong sebagai N/A dan recall nol jika tidak ada evidence. Catat bukti alternatif yang mendukung agar PI dapat meninjau perbedaan dengan acuan. |
-| Jawaban | Beri nilai **benar** bila seluruh unsur acuan dipenuhi, termasuk urutan atau kondisi yang relevan. Beri nilai **sebagian** bila unsur utama didukung tetapi ada detail wajib yang hilang. Beri nilai **salah** bila inti jawaban keliru atau bertentangan dengan evidence. Laporkan jumlah tiap nilai terhadap kasus yang dapat dijawab dan jumlah kegagalan pipeline secara terpisah dengan penyebut yang sama. |
-| Dukungan bukti | Untuk jawaban substantif, catat apakah seluruh klaim proses didukung evidence yang dirujuk. Laporkan jumlah jawaban yang seluruh klaimnya didukung terhadap jumlah jawaban substantif. |
-| Abstain | Laporkan abstain benar terhadap jumlah kasus tidak terjawab. Laporkan abstain keliru terhadap jumlah kasus dapat dijawab. |
-| Operasional | Laporkan latensi retrieval dan generasi per kasus. Ringkas median, jumlah observasi, dan data yang hilang. Laporkan token dan biaya jika tersedia. |
+| 1. Fidelitas Graph | Laporkan jumlah *node*, relasi, jalur, dan kondisi (*Qualified Dependencies*) yang cocok dengan proyeksi BPMN terhadap total yang diharapkan pada laporan ingest. |
+| 2. Diagnostik Cypher | Laporkan jumlah kueri yang lulus validasi *read-only guardrails* & *allowlist*, lulus `EXPLAIN`, dan berhasil dieksekusi, masing-masing terhadap jumlah kasus yang dicoba. Catat tahap terakhir untuk kegagalan dan terima kueri ekuivalen. |
+| 3. Retrieval & *Faithfulness* | Pada kasus terjawab, hitung *Node-level Precision* (`Pers. 2.1`), *Node-level Recall* (`Pers. 2.2`), dan *Edge-level Recall* (`Pers. 2.3`) atas ID BPMN bukti terhadap acuan, serta *Claim-level Faithfulness* (`Pers. 2.4`: proporsi klaim jawaban yang didukung eksplisit oleh sub-graph bukti). |
+| 4. Ketepatan Jawaban | Beri nilai **benar** bila seluruh unsur acuan dipenuhi, **sebagian** bila unsur utama didukung tetapi ada detail wajib yang hilang, dan **salah** bila inti jawaban keliru atau bertentangan dengan bukti (selaras dengan *Answer Correctness* $F_{1,\text{answer}}$, `Pers. 2.5`). Laporkan kegagalan *pipeline* terpisah dengan penyebut yang sama. |
+| 5. *Abstain* & Parafrasa | Hitung *Abstain Accuracy* (`Pers. 2.6`: abstain benar / kasus tidak terjawab), *False Abstain Rate* (`Pers. 2.7`: abstain keliru / kasus dapat dijawab), serta konsistensi fakta antar-pasangan parafrasa. |
+| 6. Operasional | Laporkan dekomposisi latensi total $L_{\text{total}} = L_{\text{query}} + L_{\text{retrieval}} + L_{\text{generation}}$ (`Pers. 2.8`), median, serta konsumsi token masukan/keluaran LLM. |
 
 Pisahkan ringkasan per SOP dan kategori. Untuk parafrasa, periksa apakah kedua jawaban menyampaikan fakta proses yang sama. Untuk kegagalan, catat tahap pertama yang didukung trace seperti model BPMN, ingest graph, pencocokan SOP, validasi atau eksekusi Cypher, logika query, bukti kurang, atau jawaban tanpa dukungan. PI meninjau penilaian beserta kasus ambigu.
 
-## Rancangan baseline untuk review PI
+## Status rancangan baseline *Vector RAG* (diperbarui 2026-12-01)
 
-Gunakan RAG berbasis teks dengan indeks yang dibangun dari ekspor BPMN v2 yang sama. Teks untuk tiap SOP memuat aktivitas dan aktornya, urutan, kondisi cabang, pilihan bawaan, dokumen, serta ID BPMN yang dapat dirujuk. Audit ekspor terhadap manifest dan proyeksi graph sebelum pengujian.
-
-Gunakan pertanyaan, cakupan SOP, model generasi, temperatur, dan rubrik yang sama. Terapkan instruksi jawaban berbasis bukti dan abstain yang sama. Catat metode retrieval teks, unit chunk, jumlah bukti yang dikembalikan dan ukuran konteks yang benar-benar diterima model. Pilih parameter retrieval pada kasus pengembangan sebelum evaluasi komparatif. Gunakan ID BPMN untuk membandingkan bukti kedua sistem. Laporkan akurasi, dukungan bukti, abstain, latensi, dan token per SOP serta kategori. Katalog eksplorasi ini pernah dipakai untuk pengembangan pipeline sehingga hasilnya digunakan untuk diagnosis. Komparasi berikutnya memerlukan set uji terpisah yang disetujui PI.
+Atas keputusan PI pada 2026-11-30 (tercatat di [writing_decisions.md](../../GraphRAG_skripsi/decisions/writing_decisions.md)), **eksperimen pembanding langsung terhadap *Vector RAG* teks dikeluarkan dari lingkup penelitian**. Penelitian memfokuskan pengujian pada kapabilitas *Process-Aware GraphRAG* dalam menangani 4 kelas kasus keterbatasan *Vector RAG* prosedural dari literatur menggunakan *locked test set* terpisah (`INT-05`) di luar 12 kasus pilot pengembangan.
 
 ## Reproduksi ringkasan
 

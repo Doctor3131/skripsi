@@ -27,3 +27,7 @@ DOI dan tipe publikasi diperiksa dari halaman judul serta footer PDF IEEE. [Bibl
 | P-RAG-TECHDOC | 10.1109/ACCESS.2026.3668910 | VENUE_ONLY |
 | P-SEMANTIC-GRAG | 10.1109/ISEMANTIC71495.2026.11742632 | NOT_VERIFIED |
 | P-SEMANTIC-IR | 10.1109/ISEMANTIC71495.2026.11742798 | NOT_VERIFIED |
+
+## Keputusan cakupan sumber naskah · 2026-11-30
+
+Atas keputusan PI (tercatat di [writing_decisions.md](../decisions/writing_decisions.md)), penyusunan naskah skripsi **hanya menggunakan 8 *paper* berstatus `VENUE_ONLY`** (`P-BPLLM`, `P-T2C`, `P-BPMN-QUALITY`, `P-PROCEDURAL-BPMN`, `P-SOP-GENERATION`, `P-T2C-COMPLEX`, `P-T2C-DOMAIN`, `P-RAG-TECHDOC`) dan **3 buku referensi (`N/A_BOOK`)**. Keempat *paper* berstatus `NOT_VERIFIED` (`P-BPMN-LPG`, `P-GRAPHRAG`, `P-SEMANTIC-GRAG`, `P-SEMANTIC-IR`) serta OMG (2014) **dikecualikan dari rancangan dan naskah skripsi**, namun tetap dipertahankan pada inventaris M1 sebagai jejak audit.

@@ -1,5 +1,8 @@
 # Peta literatur M1
 
+> [!note] Status arsip historis (diperbarui 2026-12-01)
+> Dokumen ini merupakan peta literatur awal M1 (2026-11-24) yang masih mencakup `Uifălean dkk.` dan `Edge dkk.` serta gagasan baseline teks. Acuan aktif terbaru berada di [writing_decisions.md](../decisions/writing_decisions.md) (8 *paper* `VENUE_ONLY` + 3 buku referensi; tanpa komparasi *Vector RAG* langsung).
+
 Status `PENDING_REVIEW` · 2026-11-24. Peta ini mencakup lima studi awal yang dibaca dan tiga buku referensi yang diinventarisasi. Lihat [matriks](../references/literature_matrix.csv) dan [status indeks](../references/scopus_verification.md).
 
 | Pertanyaan desain | Bukti primer | Implikasi dan batas untuk FSM |

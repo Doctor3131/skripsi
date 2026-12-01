@@ -17,11 +17,11 @@
 
 | Bab | Status | Lokasi Draf | Catatan / Tindak Lanjut |
 |---|---|---|---|
-| **Bab I — Pendahuluan** | `PENDING_REVIEW` | [pendahuluan.md](drafts/bab-i/pendahuluan.md) | Draf lengkap (`1.1`–`1.6` + `Tabel 1.1`), selaras 8 *paper* + 3 buku + Opsi B; menunggu review PI untuk dipindah ke `approved/bab-i/` |
-| **Bab II — Tinjauan Pustaka** | `PENDING_REVIEW` | [tinjauan_pustaka.md](drafts/bab-ii/tinjauan_pustaka.md) | Draf lengkap (`2.1`–`2.8` + `Tabel 2.1` + Mermaid `Gambar 2.1` & `2.2`), mencakup *provenance*, *multi-hop*, *precision/recall*, *faithfulness*, dan Opsi B; menunggu review PI |
-| **Bab III — Metodologi Penelitian** | `TODO` | — | Siap disusun dari outline terkunci; bagian `3.4` & `3.5` diberi penanda `[RENCANA — mengacu INT-05/INT-06]` |
-| **Bab IV — Hasil dan Pembahasan** | `BLOCKED` | — | Menunggu selesainya `INT-05`/`INT-06` dan persetujuan PI atas hasil |
-| **Bab V — Penutup** | `BLOCKED` | — | Menunggu selesainya Bab IV dan persetujuan PI |
+| **Bab I — Pendahuluan** | `PENDING_REVIEW` | [pendahuluan.md](drafts/bab-i/pendahuluan.md) | Draf lengkap (`1.1`–`1.6` + `Tabel 1.1`), memuat daftar lengkap 7 SOP & batasan LLM/bahasa pada `1.5`, selaras 8 *paper* + 3 buku + Opsi B; menunggu review PI |
+| **Bab II — Tinjauan Pustaka** | `PENDING_REVIEW` | [tinjauan_pustaka.md](drafts/bab-ii/tinjauan_pustaka.md) | Draf lengkap (`2.1`–`2.7` + `Tabel 2.1` 5 kolom + 4 placeholder gambar literatur `Gambar 2.1`–`2.4` + `Persamaan (2.1)`–`(2.8)` dengan blok `Keterangan:`), 0 algoritma & 0 kerangka pemikiran; menunggu review PI |
+| **Bab III — Metodologi Penelitian** | `TODO` | — | Siap disusun dari outline terkunci (+ catatan adopsi: Tabel Spesifikasi Lingkungan & 1 *walkthrough* simulasi konkret); `3.4` & `3.5` diberi penanda `[RENCANA — mengacu INT-05/INT-06]` |
+| **Bab IV — Hasil dan Pembahasan** | `BLOCKED` | — | Menunggu `INT-05`/`INT-06` & approval PI (catatan acuan: `Source Code 4.x`, *preview* Neo4j, grafik latensi, *error taxonomy*) |
+| **Bab V — Penutup** | `BLOCKED` | — | Menunggu Bab IV & approval PI (catatan acuan: `5.1`–`5.3` + Lampiran 1–4) |
 | **Bagian Awal & Daftar Pustaka** | `TODO` | — | Disusun mengikuti template UNDIP & format APA 7th setelah draf Bab I–III disetujui |
 
 ## 3. Progres Tabel & Visual Sementara (Markdown/Mermaid)
@@ -32,7 +32,7 @@ Rincian lengkap tersedia di [README_catatan_visual.md](figures/README_catatan_vi
 |---|---|---|
 | `Tabel 1.1` | Bab I (`1.1`) | Draf Markdown tersedia di `drafts/bab-i/pendahuluan.md` |
 | `Tabel 2.1` | Bab II (`2.1`) | Draf Markdown (8 studi primer) tersedia di `drafts/bab-ii/tinjauan_pustaka.md` |
-| `Gambar 2.1`, `Gambar 2.2` | Bab II (`2.4`, `2.8`) | Draf Mermaid tersedia di `drafts/bab-ii/tinjauan_pustaka.md` (gambar final dibuat terpisah) |
+| `Gambar 2.1`–`2.4`, `Persamaan (2.1)`–`(2.8)` | Bab II (`2.3`–`2.7`) | 4 placeholder gambar literatur (*paper*/buku) & 8 rumus dengan blok `Keterangan:` tersedia di `drafts/bab-ii/tinjauan_pustaka.md` |
 | `Tabel 3.1`–`3.5`, `Gambar 3.1`–`3.4` | Bab III (`3.1`–`3.5`) | `TODO` — disiapkan saat penulisan Bab III |
 
 ## 4. Cakupan Sumber Pustaka Aktif

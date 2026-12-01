@@ -1,7 +1,8 @@
 # Implementation Task Tracker — FSM Process-Aware GraphRAG
 
-## Status aktif · 2026-11-23
+## Status aktif · 2026-12-01
 
+- **Penyelarasan arah evaluasi (2026-12-01):** Mengikuti keputusan PI di [writing_decisions.md](../../GraphRAG_skripsi/decisions/writing_decisions.md), eksperimen pembanding langsung *Vector RAG* dikeluarkan dari lingkup (`M5-10` N/A). Tahap lanjutan (`INT-01`–`INT-07`) pada [integrated_graphrag_plan.md](integrated_graphrag_plan.md) dan [pilot_test_plan.md](pilot_test_plan.md) kini berfokus pada evaluasi 6 lapisan kapabilitas *Process-Aware GraphRAG* terhadap 4 kasus keterbatasan *Vector RAG* dari literatur.
 - M2 riset `APPROVED`. Dua BPMN v2 dibekukan. M3 riset selesai secara teknis dengan 43 node dan 70 relasi, konstrain dan indeks aktif, serta fixture lulus. Bukti verifikasi server baru `PENDING_REVIEW`.
 - M4 riset `PENDING_REVIEW`. Prompt v3 dan validator map/slice aktif. Suite terakhir lulus 52 tes. Izin PI untuk run eksplorasi tercatat di [decision log](decision_log.md).
 - M5 riset `PENDING_REVIEW`. Katalog 12 kasus disetujui untuk eksplorasi. Run terakhir menghasilkan 7 benar, 2 sebagian, 2 abstain sesuai, dan 1 gagal. PILOT-04 lulus uji LLM terpisah setelah perbaikan slice. Lihat [laporan per run](pilot_evaluation_report.md).

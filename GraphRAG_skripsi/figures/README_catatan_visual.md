@@ -6,8 +6,10 @@
 
 | Nomor | Bab / Sub-bab | Deskripsi | Sumber / Status |
 |---|---|---|---|
-| **Gambar 2.1** | `2.4 Labeled Property Graph` | Contoh elemen BPMN 2.0 dan pemetaannya ke node/relasi LPG Neo4j | Draf Mermaid tersedia di `../drafts/bab-ii/tinjauan_pustaka.md` (gambar final belum dibuat) |
-| **Gambar 2.2** | `2.8 Kerangka Pemikiran` | Alur 4 tantangan prosedural → *Process-Aware GraphRAG* → 6 lapisan evaluasi | Draf Mermaid tersedia di `../drafts/bab-ii/tinjauan_pustaka.md` (gambar final belum dibuat) |
+| **Gambar 2.1** | `2.3 Pemodelan Proses BPMN` | Contoh diagram proses berbasis BPMN 2.0 | Sumber: Li dkk. (2025), *Figure 4/5* (placeholder tercatat di `../drafts/bab-ii/tinjauan_pustaka.md`) |
+| **Gambar 2.2** | `2.4 Labeled Property Graph` | Struktur *Labeled Property Graph* dan *Qualified Dependencies* | Sumber: Barrasa & Webber (2023), *Figure 2-2* / *Figure 11-2* hlm. 191 (placeholder tercatat di `../drafts/bab-ii/tinjauan_pustaka.md`) |
+| **Gambar 2.3** | `2.5.2 Konsep Process-Aware GraphRAG` | Alur kerja komponen *Graph-RAG* | Sumber: Wei & Wu (2026), *Figure 7.6* Bab 7 (placeholder tercatat di `../drafts/bab-ii/tinjauan_pustaka.md`) |
+| **Gambar 2.4** | `2.6 Generasi Kueri Text-to-Cypher` | Alur generasi kueri *Text-to-Cypher* pada *pipeline* RAG | Sumber: Bratanič & Hane (2025), *Figure 4.1* Bab 4 (placeholder tercatat di `../drafts/bab-ii/tinjauan_pustaka.md`) |
 | **Gambar 3.1** | `3.1 Desain Penelitian` | *Flowchart* tahapan penelitian (audit SOP → BPMN → Neo4j → GraphRAG → set uji → evaluasi) | Belum dibuat (siapkan versi Mermaid/Markdown) |
 | **Gambar 3.2** | `3.2.2 Aturan Pemodelan BPMN` | Contoh model BPMN 2.0 SOP pilot | SVG pratinjau tersedia di `../../GraphRAG_Implementation/results/m2/` |
 | **Gambar 3.3** | `3.3.1 Proyeksi BPMN ke Neo4j` | Skema relasi graph BPMN pada Neo4j v0.1 | Belum dibuat (rujuk `bpmn_graph_schema_contract.md`) |
